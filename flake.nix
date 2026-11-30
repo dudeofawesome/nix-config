@@ -3,7 +3,7 @@
 
   inputs = {
     # renovate: datasource=git-refs depName=nixpkgs-linux-stable packageName=https://github.com/NixOS/nixpkgs versioning=nixpkgs
-    nixpkgs-linux-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs-linux-stable.url = "github:nixos/nixpkgs/nixos-26.11";
     # renovate: datasource=git-refs depName=nixpkgs-darwin-stable packageName=https://github.com/NixOS/nixpkgs versioning=nixpkgs
     nixpkgs-darwin-stable.url = "github:nixos/nixpkgs/nixpkgs-26.05-darwin";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
