@@ -55,8 +55,7 @@
       description: 'Automerge approved leaf flake input revisions',
       matchManagers: ['nix'],
       matchDepNames: [
-        'claude-code-nix',
-        'codex-cli-nix',
+        'llm-agents',
         'decky-openrgb',
         'dudeofawesome_dotfiles',
         'fish-editor-updater',

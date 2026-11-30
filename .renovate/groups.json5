@@ -27,7 +27,7 @@
     },
     {
       matchManagers: ['nix', 'custom.regex'],
-      matchDepNames: ['nix4vscode', 'claude-code-nix', 'codex-cli-nix'],
+      matchDepNames: ['nix4vscode', 'llm-agents'],
       groupName: 'LLMs',
       groupSlug: 'llms',
     },

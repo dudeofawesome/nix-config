@@ -1,7 +1,7 @@
 {
+  inputs,
   lib,
   pkgs,
-  pkgs-unstable,
   machine-class,
   config,
   ...
@@ -14,7 +14,7 @@
   ];
 
   programs.codex = {
-    package = lib.mkDefault pkgs-unstable.codex;
+    package = lib.mkDefault inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.codex;
 
     enableMcpIntegration = lib.mkDefault true;
 

@@ -123,14 +123,7 @@
       inputs.nixpkgs.follows = "nixpkgs-linux-stable";
     };
 
-    claude-code-nix = {
-      url = "github:sadjow/claude-code-nix";
-      inputs.nixpkgs.follows = "nixpkgs-linux-stable";
-    };
-    codex-cli-nix = {
-      url = "github:sadjow/codex-cli-nix";
-      inputs.nixpkgs.follows = "nixpkgs-linux-stable";
-    };
+    llm-agents.url = "github:numtide/llm-agents.nix";
 
     gale.url = "github:Kesomannen/gale/pull/426/head";
     solidcraft = {
@@ -148,7 +141,6 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
-    # Renovate's Nix manager updates the stable revision and NAR hash together.
     wolf-udev-rules = {
       url = "github:games-on-whales/wolf/stable";
       flake = false;

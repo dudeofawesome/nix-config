@@ -1,12 +1,12 @@
 {
+  inputs,
   lib,
   pkgs,
-  pkgs-unstable,
   ...
 }:
 {
   programs.claude-code = {
-    package = lib.mkDefault pkgs-unstable.claude-code;
+    package = lib.mkDefault inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code;
 
     enableMcpIntegration = lib.mkDefault true;
 

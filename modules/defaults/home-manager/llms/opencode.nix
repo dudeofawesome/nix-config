@@ -1,63 +1,36 @@
 {
+  inputs,
   lib,
   pkgs,
-  pkgs-unstable,
-  config,
+  machine-class,
   ...
 }:
 let
-  inherit (pkgs.stdenv.targetPlatform) isDarwin;
+  agents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
 in
 {
-  home = {
-    packages = with pkgs; [
-      bash-language-server
-      nixd
-      (pkgs.symlinkJoin {
-        name = "opencode-desktop-without-bin";
-        paths = [ opencode-desktop ];
-        postBuild = ''
-          rm -rf "$out/bin"
-        '';
-      })
-      yaml-language-server
-    ];
-
-    sessionVariables = {
-      OPENCODE_DISABLE_LSP_DOWNLOAD = "true";
-    };
-  };
-
-  sops = {
-    templates.opencodeWebEnv = {
-      content =
-        lib.pipe
-          {
-            OPENCODE_SERVER_USERNAME = config.home.username;
-            OPENCODE_SERVER_PASSWORD =
-              config.sops.placeholder."users/${config.home.username}/opencode/server/password";
-          }
-          [
-            (
-              let
-                export = if isDarwin then "export " else "";
-              in
-              lib.concatMapAttrsStringSep "\n" (name: value: "${export}${name}=${lib.escapeShellArg value};")
-            )
-          ];
-    };
-  };
+  home.packages = lib.optionals (machine-class == "pc") [
+    agents.opencode2-desktop
+    (pkgs.linkFarm "opencode-desktop-command" {
+      "bin/opencode-desktop" = lib.getExe agents.opencode2-desktop;
+    })
+  ];
 
   programs.opencode = {
-    package = lib.mkDefault pkgs-unstable.opencode;
+    # rename bin to opencode2
+    package = pkgs.symlinkJoin {
+      name = "opencode-${agents.opencode2.version}";
+      inherit (agents.opencode2) version;
+      paths = [ agents.opencode2 ];
+      postBuild = ''
+        ln -s opencode2 "$out/bin/opencode"
+      '';
+      meta = agents.opencode2.meta // {
+        mainProgram = "opencode";
+      };
+    };
 
     enableMcpIntegration = lib.mkDefault true;
-
-    web = {
-      enable = true;
-
-      environmentFile = config.sops.templates.opencodeWebEnv.path;
-    };
 
     # rules = {
     #   nix = /* python */ ''

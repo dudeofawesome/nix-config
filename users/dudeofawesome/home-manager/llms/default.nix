@@ -1,5 +1,6 @@
 {
   lib,
+  inputs,
   pkgs,
   pkgs-unstable,
   config,
@@ -148,6 +149,19 @@ in
           };
         };
       };
+
+      context = ''
+        ${builtins.readFile ./user-memory.md}
+        ${builtins.readFile ./user-memory.codex.md}
+      '';
+
+      skills = {
+        grill-me = ./skills/grill-me.md;
+      };
+    };
+
+    opencode = {
+      enable = true;
 
       context = ''
         ${builtins.readFile ./user-memory.md}

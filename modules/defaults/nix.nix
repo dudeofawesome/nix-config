@@ -75,10 +75,8 @@ in
         extra-substituters = [
           # nix-node by fontis
           "https://fontis.cachix.org/"
-          # claude-code-nix
-          "https://claude-code.cachix.org"
-          # codex-cli-nix
-          "https://codex-cli.cachix.org"
+          # llm-agents
+          "https://cache.numtide.com"
           # nixos-raspberrypi
           "https://nixos-raspberrypi.cachix.org"
         ];
@@ -110,10 +108,8 @@ in
           "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
           # nix-node by fontis
           "fontis.cachix.org-1:r6CU2oXo4iozCVo09V+hjJSpFlbUxQW/rDHYlLJ03Og="
-          # claude-code-nix
-          "claude-code.cachix.org-1:YeXf2aNu7UTX8Vwrze0za1WEDS+4DuI2kVeWEE4fsRk="
-          # codex-cli-nix
-          "codex-cli.cachix.org-1:1Br3H1hHoRYG22n//cGKJOk3cQXgYobUel6O8DgSing="
+          # llm-agents
+          "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
           # nixos-raspberrypi
           "nixos-raspberrypi.cachix.org-1:4iMO9LXa8BqhU+Rpg6LQKiGa2lsNh/j2oiYLNOQ5sPI="
         ];

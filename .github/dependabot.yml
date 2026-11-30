@@ -7,8 +7,7 @@ updates:
     groups:
       llms:
         patterns:
-          - claude-code-nix
-          - codex-cli-nix
+          - llm-agents
           - nix4vscode
       nixpkgs-stable:
         patterns:
