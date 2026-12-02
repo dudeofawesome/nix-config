@@ -67,6 +67,7 @@ with lib;
                   "bpruitt-goddard.mermaid-markdown-syntax-highlighting"
                   # "bradlc.vscode-tailwindcss"
                   "bruno-api-client.bruno"
+                  "cadogy.opencode-sidecar"
                   # "connor4312.nodejs-testing"
                   "coopermaruyama.nix-embedded-languages"
                   "datakurre.devenv"
