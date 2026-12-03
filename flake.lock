@@ -550,11 +550,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1793592353,
-        "narHash": "sha256-FkjYb24Lbnvy+LiiqefaeSm7edwJ+z1exKqrZjS0XZI=",
+        "lastModified": 1793645587,
+        "narHash": "sha256-T0FQb7snGDPMOe9Vy59dNJglirWIX1W1nEohKgt29So=",
         "owner": "Kesomannen",
         "repo": "gale",
-        "rev": "8b894ff84671b73efe28121b9b356ff274e52e48",
+        "rev": "3831e12d92e93f1938a8b94c2c6a7adf9422f0ed",
         "type": "github"
       },
       "original": {
