@@ -75,7 +75,6 @@ with pkgs.stdenv.targetPlatform;
           losslesscut-bin
           opentofu
           snapmaker-orca
-          solidcraft
           spotify
           (
             if isLinux then
@@ -98,6 +97,7 @@ with pkgs.stdenv.targetPlatform;
             keka
             launchcontrol
             pkgs-unstable.raycast
+            solidcraft
             pkgs-unstable.typora
           ])
         ]))
