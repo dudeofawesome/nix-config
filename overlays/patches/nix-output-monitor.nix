@@ -1,4 +1,5 @@
-final: prev: {
+final: prev:
+{
   nix-output-monitor =
     assert prev.lib.assertMsg (!prev.lib.versionOlder "2.2.0" prev.nix-output-monitor.version) ''
       Recheck and remove overlays/patches/nix-output-monitor.nix: nom is newer than 2.2.0.
@@ -17,5 +18,9 @@ final: prev: {
       ];
     };
 
-  nh = prev.nh.override { inherit (final) nix-output-monitor; };
+  nh =
+    if (prev.lib.functionArgs prev.nh.override) ? nix-output-monitor then
+      prev.nh.override { inherit (final) nix-output-monitor; }
+    else
+      prev.nh;
 }
