@@ -4,6 +4,9 @@
   owner,
   ...
 }:
+let
+  cfg = config.services.hardware.openrgb;
+in
 {
   services = {
     hardware.openrgb = {
@@ -21,6 +24,22 @@
       ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="046d", ATTR{idProduct}=="c539", TEST=="power/wakeup", ATTR{power/wakeup}="disabled"
     '';
   };
+
+  networking.firewall.interfaces.eno2.allowedTCPPorts = [ cfg.server.port ];
+
+  # The NixOS module exposes the server port but not its bind address.
+  systemd.services.openrgb.serviceConfig.ExecStart = lib.mkForce (
+    lib.escapeShellArgs [
+      (lib.getExe cfg.package)
+      "--server"
+      "--server-host"
+      "0.0.0.0"
+      "--server-port"
+      cfg.server.port
+      "--profile"
+      cfg.startupProfile
+    ]
+  );
 
   systemd.services.openrgb-profile = {
     description = "Apply an OpenRGB profile";
