@@ -5,6 +5,9 @@
 }:
 if pkgs.stdenv.hostPlatform.isDarwin then
   package.overrideAttrs (old: {
+    nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.pkg-config ];
+    buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.zstd ];
+
     postInstall = (old.postInstall or "") + ''
       app="$out/Applications/SolidCraft.app/Contents"
       mkdir -p "$app/MacOS" "$app/Resources"
