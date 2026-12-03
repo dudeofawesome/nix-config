@@ -87,6 +87,21 @@ in
       enable = true;
       servers = {
         kubernetes.command = lib.getExe pkgs.kubernetes-mcp-server;
+        # github
+        github = {
+          enabled = false;
+          url = "https://api.githubcopilot.com/mcp/";
+        };
+        home-assistant.url = "https://hass.red.orleans.io/api/webhook/mcp_f0208a05227de9be37bc6ba10a4472c1";
+        trek = {
+          enabled = false;
+          url = "https://trek.orleans.io/mcp";
+        };
+        solidcraft = {
+          enabled = false;
+          command = lib.getExe' pkgs.solidcraft "solidcraft-cli";
+          args = [ "mcp" ];
+        };
       };
     };
 
