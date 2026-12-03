@@ -44,7 +44,10 @@
     firewall.enable = false;
   };
 
-  services.tang.ipAddressAllow = [ "10.0.0.0/20" ];
+  services.tang.ipAddressAllow = [
+    "10.0.0.0/20"
+    "10.230.0.0/24"
+  ];
 
   services.games-on-whales.wolf = {
     enable = true;

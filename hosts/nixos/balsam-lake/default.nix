@@ -26,7 +26,7 @@
 
   services.k3s = {
     role = "agent";
-    serverAddr = "https://10.0.1.192:6443";
+    serverAddr = "https://kings-canyon:6443";
   };
 
   # The T540 has only ~3.2 GiB usable RAM. Bound logs and concurrent builds.

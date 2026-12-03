@@ -98,7 +98,10 @@
       openFirewall = true;
     };
 
-    tang.ipAddressAllow = [ "10.0.0.0/20" ];
+    tang.ipAddressAllow = [
+      "10.0.0.0/20"
+      "10.230.0.0/24"
+    ];
 
     games-on-whales.wolf = {
       enable = true;
