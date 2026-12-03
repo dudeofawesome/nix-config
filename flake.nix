@@ -63,11 +63,7 @@
       inputs.nixpkgs.follows = "nixpkgs-linux-stable";
     };
 
-    vscode-server = {
-      url = "github:nix-community/nixos-vscode-server";
-      # TODO: how to follow nixpkgs-darwin-stable when on macOS?
-      inputs.nixpkgs.follows = "nixpkgs-linux-stable";
-    };
+    vscode-server.url = "github:nix-community/nixos-vscode-server";
 
     nix4vscode = {
       url = "github:nix-community/nix4vscode";
