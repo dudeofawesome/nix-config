@@ -103,6 +103,8 @@
       fish.generateCompletions = false;
       kubectl.enable = lib.mkForce false;
       kubeconfig.enable = lib.mkForce false;
+      codex.enable = lib.mkForce false;
+      opencode.enable = lib.mkForce false;
     };
 
     services.pslinkd = {
