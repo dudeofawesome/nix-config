@@ -27,6 +27,12 @@
   services.k3s = {
     role = "agent";
     serverAddr = "https://kings-canyon:6443";
+    # Leave roughly 2 GiB allocatable to pods on this 3.2 GiB worker.
+    extraFlags = [
+      "--kubelet-arg=kube-reserved=memory=640Mi"
+      "--kubelet-arg=system-reserved=memory=384Mi"
+      "--kubelet-arg=eviction-hard=memory.available<256Mi,nodefs.available<5%,imagefs.available<5%"
+    ];
   };
 
   # The T540 has only ~3.2 GiB usable RAM. Bound logs and concurrent builds.
