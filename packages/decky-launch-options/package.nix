@@ -8,11 +8,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "decky-launch-options";
-  version = "1.18.1";
+  version = "1.18.2";
 
   src = fetchzip {
     url = "https://github.com/Wurielle/decky-launch-options/releases/download/v${finalAttrs.version}/decky-launch-options.zip";
-    hash = "sha256-zcjvsnYvsCTlcYxwOwEGihClgIA/VxAemDEDA+SHOLE=";
+    hash = "sha256-TCd3sOzcFYEdB9sJfKq+1MJBZ0+8YZoAgAw8h4V6wls=";
   };
 
   dontConfigure = true;
