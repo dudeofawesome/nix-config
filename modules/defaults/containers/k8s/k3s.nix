@@ -55,7 +55,7 @@ let
   };
 
   k3s-config = {
-    container-runtime-endpoint = "unix:///run/containerd/containerd.sock";
+    container-runtime-endpoint = "/run/containerd/containerd.sock";
   }
   // lib.optionalAttrs server {
     # tls-san = [
