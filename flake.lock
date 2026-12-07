@@ -1463,11 +1463,11 @@
       },
       "locked": {
         "dir": "wolf-nvidia-vol",
-        "lastModified": 1786260313,
-        "narHash": "sha256-a1ru86k7dD+K3K1iIPnzXAdHZvDCNLxuRHRnBghJK8Q=",
+        "lastModified": 1796195978,
+        "narHash": "sha256-zPD3zwfN+YKNns46mC8u0myIwj8/REw36KGb++bsMQw=",
         "owner": "altano",
         "repo": "flakes",
-        "rev": "88bb3b826adc670c8cecf4829b813a989968a2a4",
+        "rev": "e30d770bd73a2782211fd4e5bee1f7a2cb48570b",
         "type": "github"
       },
       "original": {
