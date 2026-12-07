@@ -829,11 +829,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1796023985,
-        "narHash": "sha256-yzQa6IpXix1upBp8cw1TaO8uU8U2Ib8oMgH5Xz9loG0=",
+        "lastModified": 1796346110,
+        "narHash": "sha256-XoS1k0JtvcLPrjB5dDq+qbks35uxWFYrcjIa11Tkyhc=",
         "owner": "nix-community",
         "repo": "nix4vscode",
-        "rev": "79dbbd2512d7ca6fc167a4d29737699bc6d55b6c",
+        "rev": "b801693a609829c169dd2067cfe8dd94133061bf",
         "type": "github"
       },
       "original": {
