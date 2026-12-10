@@ -1,7 +1,6 @@
 {
   pkgs,
   pkgs-stable,
-  pkgs-unstable,
   lib,
   config,
   ...
@@ -37,96 +36,102 @@ in
 
     lib.mkIf cfg.enable {
       home = {
-        activation = {
-          createVSCodeMutableUserSettings = lib.mkIf (cfg.mutableUserSettings != null) (
-            lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-              run mkdir -p "$(dirname "${config_file_path}")"
+        activation =
+          let
+            openscad = config.programs.openscad.package;
+            unstableBin = lib.getExe' openscad "openscad-unstable";
+            openscadBin =
+              if builtins.pathExists unstableBin then unstableBin else lib.getExe' openscad "openscad";
+          in
+          {
+            createVSCodeMutableUserSettings = lib.mkIf (cfg.mutableUserSettings != null) (
+              lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+                run mkdir -p "$(dirname "${config_file_path}")"
 
-              # Detect OS theme setting
-              os_theme="$(/usr/bin/defaults read -g AppleInterfaceStyle 2> /dev/null || echo "Light")"
-              # Read preferred color theme
-              theme="$(
-                ${lib.getExe pkgs.gnugrep} -Po \
-                  '(?<="workbench.preferred'"$os_theme"'ColorTheme": ").+(?=")' \
-                  "${cfg.mutableUserSettings}" \
-                  || true
-              )"
+                # Detect OS theme setting
+                os_theme="$(/usr/bin/defaults read -g AppleInterfaceStyle 2> /dev/null || echo "Light")"
+                # Read preferred color theme
+                theme="$(
+                  ${lib.getExe pkgs.gnugrep} -Po \
+                    '(?<="workbench.preferred'"$os_theme"'ColorTheme": ").+(?=")' \
+                    "${cfg.mutableUserSettings}" \
+                    || true
+                )"
 
-              # Escape slashes for later use in sed
-              function escape_for_sed {
-                echo "$1" | ${lib.getExe pkgs.gnused} -Ee 's/\//\\\//gi'
-              }
+                # Escape slashes for later use in sed
+                function escape_for_sed {
+                  echo "$1" | ${lib.getExe pkgs.gnused} -Ee 's/\//\\\//gi'
+                }
 
-              mutated_settings="$(cat "${cfg.mutableUserSettings}")"
+                mutated_settings="$(cat "${cfg.mutableUserSettings}")"
 
-              # Modify the selected theme to prevent jerk
-              if [ -n "$theme" ]; then
-                mutated_settings="$(echo "$mutated_settings" | ${lib.getExe pkgs.gnused} -Ee 's/("workbench.colorTheme"): "(.+)"/\1: "'"$theme"'"/i')"
-              fi
+                # Modify the selected theme to prevent jerk
+                if [ -n "$theme" ]; then
+                  mutated_settings="$(echo "$mutated_settings" | ${lib.getExe pkgs.gnused} -Ee 's/("workbench.colorTheme"): "(.+)"/\1: "'"$theme"'"/i')"
+                fi
 
-              ${lib.pipe
-                [
-                  (lib.optional (config.programs.claude-code.enable) ''
-                    claude_path="$(escape_for_sed "${lib.getExe config.programs.claude-code.finalPackage}")"
-                    mutated_settings="$(echo "$mutated_settings" | sed -Ee 's/("claudeCode.claudeProcessWrapper"): "(.+)"/\1: "'"$claude_path"'"/i')"
-                  '')
-                  (lib.optional (config.programs.kubectl.enable) ''
-                    kubectl_path="$(escape_for_sed "${lib.getExe config.programs.kubectl.package}")"
-                    mutated_settings="$(echo "$mutated_settings" \
-                      | ${lib.getExe pkgs.gnused} -Ee 's/("vscode-kubernetes.kubectl-path"): "(.+)"/\1: "'"$kubectl_path"'"/i' \
-                      | ${lib.getExe pkgs.gnused} -Ee 's/("vs-kubernetes.kubectl-path"): "(.+)"/\1: "'"$kubectl_path"'"/i' \
-                    )"
-                  '')
-                ]
-                [
-                  lib.flatten
-                  (lib.concatStringsSep "\n")
-                ]
-              }
+                ${lib.pipe
+                  [
+                    (lib.optional (config.programs.claude-code.enable) ''
+                      claude_path="$(escape_for_sed "${lib.getExe config.programs.claude-code.finalPackage}")"
+                      mutated_settings="$(echo "$mutated_settings" | sed -Ee 's/("claudeCode.claudeProcessWrapper"): "(.+)"/\1: "'"$claude_path"'"/i')"
+                    '')
+                    (lib.optional (config.programs.kubectl.enable) ''
+                      kubectl_path="$(escape_for_sed "${lib.getExe config.programs.kubectl.package}")"
+                      mutated_settings="$(echo "$mutated_settings" \
+                        | ${lib.getExe pkgs.gnused} -Ee 's/("vscode-kubernetes.kubectl-path"): "(.+)"/\1: "'"$kubectl_path"'"/i' \
+                        | ${lib.getExe pkgs.gnused} -Ee 's/("vs-kubernetes.kubectl-path"): "(.+)"/\1: "'"$kubectl_path"'"/i' \
+                      )"
+                    '')
+                  ]
+                  [
+                    lib.flatten
+                    (lib.concatStringsSep "\n")
+                  ]
+                }
 
-              nil_path="$(escape_for_sed "${lib.getExe pkgs-stable.nil}")"
-              prettier_path="$(escape_for_sed "${pkgs-stable.prettier}/lib/node_modules/prettier")"
-              helm_path="$(escape_for_sed "${lib.getExe pkgs-stable.kubernetes-helm}")"
-              gitlab_ci_ls_path="$(escape_for_sed "${lib.getExe pkgs-stable.gitlab-ci-ls}")"
-              d2_path="$(escape_for_sed "${lib.getExe pkgs-stable.d2}")"
-              jdk_path="$(escape_for_sed "${pkgs-stable.jdk}")"
-              openscad_path="$(escape_for_sed "${pkgs-unstable.openscad-unstable}")"
-              openscad_bin_path="$(escape_for_sed "${lib.getExe' pkgs-unstable.openscad-unstable "openscad-unstable"}")"
+                nil_path="$(escape_for_sed "${lib.getExe pkgs-stable.nil}")"
+                prettier_path="$(escape_for_sed "${pkgs-stable.prettier}/lib/node_modules/prettier")"
+                helm_path="$(escape_for_sed "${lib.getExe pkgs-stable.kubernetes-helm}")"
+                gitlab_ci_ls_path="$(escape_for_sed "${lib.getExe pkgs-stable.gitlab-ci-ls}")"
+                d2_path="$(escape_for_sed "${lib.getExe pkgs-stable.d2}")"
+                jdk_path="$(escape_for_sed "${pkgs-stable.jdk}")"
+                openscad_path="$(escape_for_sed "${openscadBin}")"
 
-              mutated_settings="$(echo "$mutated_settings" \
-                `# Add header about nix` \
-                | ${lib.getExe pkgs.gnused} -e '1i \/\/ Generated by Home Manager' \
-                \
-                `# Point to nix's nix language server` \
-                | ${lib.getExe pkgs.gnused} -Ee 's/("nix.serverPath"): "(.+)"/\1: "'"$nil_path"'"/i' \
-                `# Point to nix's Prettier` \
-                | ${lib.getExe pkgs.gnused} -Ee 's/("prettier.prettierPath"): "(.+)"/\1: "'"$prettier_path"'"/i' \
-                `# Point to nix's helm` \
-                | ${lib.getExe pkgs.gnused} -Ee 's/("vscode-kubernetes.helm-path"): "(.+)"/\1: "'"$helm_path"'"/i' \
-                | sed -Ee 's/("vs-kubernetes.helm-path"): "(.+)"/\1: "'"$helm_path"'"/i' \
-                `# Point to nix's gitlab-ci-ls` \
-                | ${lib.getExe pkgs.gnused} -Ee 's/("gitlabLs.executablePath"): "(.+)"/\1: "'"$gitlab_ci_ls_path"'"/i' \
-                `# Point to nix's d2` \
-                | ${lib.getExe pkgs.gnused} -Ee 's/("D2.execPath"): "(.+)"/\1: "'"$d2_path"'"/i' \
-                `# Point to nix's openscad` \
-                | ${lib.getExe pkgs.gnused} -Ee 's/("openscad.launchPath"): "(.+)"/\1: "'"$openscad_path"'\/Applications\/OpenSCAD.app\/Contents\/MacOS\/OpenSCAD"/i' \
-                | ${lib.getExe pkgs.gnused} -Ee 's/("openscad.executablePath"): "(.+)"/\1: "'"$openscad_path"'\/Applications\/OpenSCAD.app\/Contents\/MacOS\/OpenSCAD"/i' \
-                | ${lib.getExe pkgs.gnused} -Ee 's/("scad-lsp.launchPath"): "(.+)"/\1: "'"$openscad_bin_path"'"/i' \
-                `# Point to nix's jdk` \
-                | ${lib.getExe pkgs.gnused} -Ee 's/("java.jdt.ls.java.home"): "(.+)"/\1: "'"$jdk_path"'"/i' \
-              )"
+                mutated_settings="$(echo "$mutated_settings" \
+                  `# Add header about nix` \
+                  | ${lib.getExe pkgs.gnused} -e '1i \/\/ Generated by Home Manager' \
+                  \
+                  `# Point to nix's nix language server` \
+                  | ${lib.getExe pkgs.gnused} -Ee 's/("nix.serverPath"): "(.+)"/\1: "'"$nil_path"'"/i' \
+                  `# Point to nix's Prettier` \
+                  | ${lib.getExe pkgs.gnused} -Ee 's/("prettier.prettierPath"): "(.+)"/\1: "'"$prettier_path"'"/i' \
+                  `# Point to nix's helm` \
+                  | ${lib.getExe pkgs.gnused} -Ee 's/("vscode-kubernetes.helm-path"): "(.+)"/\1: "'"$helm_path"'"/i' \
+                  | sed -Ee 's/("vs-kubernetes.helm-path"): "(.+)"/\1: "'"$helm_path"'"/i' \
+                  `# Point to nix's gitlab-ci-ls` \
+                  | ${lib.getExe pkgs.gnused} -Ee 's/("gitlabLs.executablePath"): "(.+)"/\1: "'"$gitlab_ci_ls_path"'"/i' \
+                  `# Point to nix's d2` \
+                  | ${lib.getExe pkgs.gnused} -Ee 's/("D2.execPath"): "(.+)"/\1: "'"$d2_path"'"/i' \
+                  `# Point to nix's openscad` \
+                  | ${lib.getExe pkgs.gnused} -Ee 's/("openscad.launchPath"): "(.+)"/\1: "'"$openscad_path"'"/i' \
+                  | ${lib.getExe pkgs.gnused} -Ee 's/("openscad.executablePath"): "(.+)"/\1: "'"$openscad_path"'"/i' \
+                  | ${lib.getExe pkgs.gnused} -Ee 's/("scad-lsp.launchPath"): "(.+)"/\1: "'"$openscad_path"'"/i' \
+                  `# Point to nix's jdk` \
+                  | ${lib.getExe pkgs.gnused} -Ee 's/("java.jdt.ls.java.home"): "(.+)"/\1: "'"$jdk_path"'"/i' \
+                )"
 
-              if echo "$mutated_settings" | ${lib.getExe pkgs.gnugrep} -Fq "this should be replaced by nix"; then
-                echo "VS Code settings still contain placeholder: this should be replaced by nix" >&2
-                exit 1
-              fi
+                if echo "$mutated_settings" | ${lib.getExe pkgs.gnugrep} -Fq "this should be replaced by nix"; then
+                  echo "VS Code settings still contain placeholder: this should be replaced by nix" >&2
+                  exit 1
+                fi
 
-              # Overwrite VS Code settings
-              echo "$mutated_settings" \
-              | run --quiet ${lib.getExe' pkgs.coreutils "tee"} "${config_file_path}"
-            ''
-          );
-        };
+                # Overwrite VS Code settings
+                echo "$mutated_settings" \
+                | run --quiet ${lib.getExe' pkgs.coreutils "tee"} "${config_file_path}"
+              ''
+            );
+          };
       };
     };
 }
