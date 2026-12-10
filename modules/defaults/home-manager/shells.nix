@@ -40,7 +40,7 @@ in
       functions = {
         doa-ssh-keygen = {
           description = ''
-            Create SSH ed25519 keys with no passphrase, in ~/.ssh
+            Create SSH keys in ~/.ssh
           '';
           body = ''
             set name "$argv[1]"
@@ -55,7 +55,7 @@ in
               set name ~/".ssh/$name"
             end
 
-            ${pkgs.openssh}/bin/ssh-keygen -t ed25519 -N "" -f "$name"
+            ${lib.getExe' pkgs.openssh "ssh-keygen"} -t mldsa44-ed25519 -N "" -f "$name"
           '';
         };
 

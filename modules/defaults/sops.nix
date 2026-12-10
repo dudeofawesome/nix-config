@@ -12,5 +12,8 @@ with pkgs.stdenv.targetPlatform;
     ssh-to-age
   ];
 
-  sops.defaultSopsFile = ../../secrets/secrets.yaml;
+  sops = {
+    defaultSopsFile = ../../secrets/secrets.yaml;
+    age.keyFile = "/var/lib/sops-nix/key.txt";
+  };
 }
