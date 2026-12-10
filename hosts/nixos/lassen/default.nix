@@ -57,12 +57,14 @@
 
   home-manager.users.dudeofawesome = {
     programs = {
-      codex.enable = lib.mkForce false;
       vscode.enable = lib.mkForce false;
       zed-editor.enable = lib.mkForce false;
       fish.generateCompletions = false;
       kubectl.enable = lib.mkForce false;
       kubeconfig.enable = lib.mkForce false;
+      codex.enable = lib.mkForce false;
+      opencode.enable = lib.mkForce false;
+      openscad.enable = lib.mkForce false;
     };
   };
 
