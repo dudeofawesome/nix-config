@@ -327,6 +327,7 @@
     "https://*.github.com": true,
     "https://docs.renovatebot.com": true,
     "https://opencode.ai": true,
+    "https://models.dev/model-schema.json": true,
   },
   "json5.schemaDownload.trustedDomains": {
     "schemastore.azurewebsites.net": true,
