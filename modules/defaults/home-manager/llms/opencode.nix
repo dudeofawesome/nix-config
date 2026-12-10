@@ -33,6 +33,9 @@ in
     enableMcpIntegration = lib.mkDefault true;
 
     settings = {
+      autoupdate = false;
+      update = "disable";
+
       lsp = true;
 
       plugins = [

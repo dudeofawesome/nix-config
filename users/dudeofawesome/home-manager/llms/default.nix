@@ -186,6 +186,10 @@ in
       skills = {
         grill-me = ./skills/grill-me.md;
       };
+
+      settings = {
+        model = "openai/gpt-6.2-astra-fast#medium";
+      };
     };
   };
 }
