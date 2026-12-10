@@ -97,7 +97,7 @@ in
           enabled = false;
           url = "https://trek.orleans.io/mcp";
         };
-        solidcraft = {
+        solidcraft = lib.mkIf isDarwin {
           enabled = false;
           command = lib.getExe' pkgs.solidcraft "solidcraft-cli";
           args = [ "mcp" ];
