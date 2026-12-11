@@ -16,7 +16,7 @@
 
   networking = {
     hostId = "ab94e121"; # head -c 8 /etc/machine-id
-    firewall.enable = false;
+    firewall.enable = true;
     networkmanager.enable = true;
   };
 
