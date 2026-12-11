@@ -11,6 +11,9 @@
     path = "/home/dudeofawesome/.ssh/github_dudeofawesome_nix-config_ed25519";
   };
 
+  # fix trackpad latency
+  boot.kernelParams = [ "psmouse.synaptics_intertouch=1" ];
+
   networking = {
     hostId = "ab94e121"; # head -c 8 /etc/machine-id
     firewall.enable = false;
