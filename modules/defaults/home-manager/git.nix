@@ -97,7 +97,7 @@ in
       enable = true;
       git = {
         enable = true;
-        diffToolMode = true;
+        mode = "both";
       };
       options = {
         tab-width = 2;

@@ -4,7 +4,7 @@ set -euo pipefail
 usage() {
   echo "Usage: $0 <host> [nix flake check options...]"
   echo
-  echo "Evaluate one NixOS or nix-darwin host without building it."
+  echo "Instantiate one NixOS or nix-darwin system derivation without building it."
   echo "Reads working-tree files directly, including untracked files."
 }
 
@@ -39,11 +39,13 @@ cat >> "$tmp_dir/flake.nix" <<EOF
     let
       original = import ((builtins.getEnv "FLAKE_CHECK_REPO_ROOT") + "/flake.nix");
       config = original.outputs inputs;
+      # Force the derivation inputs, including the activation script, during the check.
+      checkHost = hostConfig: builtins.seq hostConfig.config.system.build.toplevel.drvPath hostConfig;
     in
     if builtins.hasAttr "$host" (config.nixosConfigurations or {}) then {
-      nixosConfigurations."$host" = config.nixosConfigurations."$host";
+      nixosConfigurations."$host" = checkHost config.nixosConfigurations."$host";
     } else if builtins.hasAttr "$host" (config.darwinConfigurations or {}) then {
-      darwinConfigurations."$host" = config.darwinConfigurations."$host";
+      darwinConfigurations."$host" = checkHost config.darwinConfigurations."$host";
     } else
       throw "Unknown host: $host";
 }

@@ -14,14 +14,6 @@ in
       inputs.sops.homeManagerModules.sops
       inputs.op-shell-plugins.hmModules.default
       inputs.pslinkd.homeManagerModules.default
-      {
-        disabledModules = [ "programs/claude-code.nix" ];
-        imports = [ "${inputs.home-manager-master}/modules/programs/claude-code" ];
-      }
-      {
-        disabledModules = [ "programs/codex.nix" ];
-        imports = [ "${inputs.home-manager-master}/modules/programs/codex" ];
-      }
 
       ./configurable/home-manager/default.nix
     ];

@@ -12,7 +12,7 @@
 
       inherit (config.home) preferXdgDirectories;
 
-      xdgConfigHome = lib.removePrefix "${config.home.homeDirectory}/" config.xdg.configHome;
+      xdgConfigHome = lib.removePrefix config.home.homeDirectory config.xdg.configHome;
       configDir = if preferXdgDirectories then "${xdgConfigHome}/codex" else ".codex";
     in
     {
@@ -23,7 +23,7 @@
           copyRuleFile =
             name: _content:
             let
-              ruleFile = "/${rulesDir}/${name}.rules";
+              ruleFile = "${rulesDir}/${name}.rules";
               source = lib.escapeShellArg config.home.file.${ruleFile}.source;
               targetPath = "${config.home.homeDirectory}/${rulesDir}/${name}.rules";
               target = lib.escapeShellArg targetPath;
@@ -35,7 +35,7 @@
         lib.mkIf (cfg.enable) {
           file = lib.mkIf cfg.enable (
             lib.mapAttrs' (
-              name: _content: lib.nameValuePair "/${rulesDir}/${name}.rules" { enable = false; }
+              name: _content: lib.nameValuePair "${rulesDir}/${name}.rules" { enable = false; }
             ) cfg.rules
           );
 

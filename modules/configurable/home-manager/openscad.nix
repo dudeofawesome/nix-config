@@ -33,9 +33,9 @@ in
       libraryPath = lib.mkOption {
         type = lib.types.str;
         default =
-          if pkgs.stdenv.isLinux then
+          if pkgs.stdenv.hostPlatform.isLinux then
             "${config.xdg.dataHome}/OpenSCAD/libraries"
-          else if pkgs.stdenv.isDarwin then
+          else if pkgs.stdenv.hostPlatform.isDarwin then
             "Documents/OpenSCAD/libraries"
           else
             throw "Unsupported platform";

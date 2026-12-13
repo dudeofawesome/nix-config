@@ -1,25 +1,46 @@
 diff --git a/collector/pkg/detect/devices_darwin.go b/collector/pkg/detect/devices_darwin.go
 --- a/collector/pkg/detect/devices_darwin.go
 +++ b/collector/pkg/detect/devices_darwin.go
-@@ -47,0 +48,3 @@
+@@ -54,4 +54,8 @@
+ 	for _, disk := range block.Disks {
+ 
 +		if !d.Config.IsAllowlistedDevice(DevicePrefix() + disk.Name) {
 +			continue
 +		}
-@@ -76 +79 @@
++
+ 		// ignore optical drives and floppy disks
+ 		if disk.DriveType == ghw.DRIVE_TYPE_FDD || disk.DriveType == ghw.DRIVE_TYPE_ODD {
+@@ -80,9 +84,10 @@
+ 		//check if device is already detected.
+ 		alreadyDetected := false
+ 		diskName := strings.TrimPrefix(disk.Name, DevicePrefix())
 -		for _, detectedDevice := range detectedDevices {
 +		for ndx := range detectedDevices {
-@@ -78 +81,2 @@
+ 
 -			if detectedDevice.DeviceName == diskName {
 +			if detectedDevices[ndx].DeviceName == diskName {
 +				detectedDevices[ndx].Capacity = int64(disk.SizeBytes)
-@@ -84,0 +89,2 @@
+ 				alreadyDetected = true
+ 				break
+ 			}
+@@ -91,6 +96,8 @@
+ 			missingDevices = append(missingDevices, models.Device{
+ 				DeviceName: diskName,
+ 				DeviceType: "",
 +				HostId:     d.Config.GetString("host.id"),
 +				Capacity:   int64(disk.SizeBytes),
+ 			})
+ 		}
+ 	}
 diff --git a/collector/pkg/detect/detect.go b/collector/pkg/detect/detect.go
 --- a/collector/pkg/detect/detect.go
 +++ b/collector/pkg/detect/detect.go
-@@ -79 +79,3 @@
+@@ -91,5 +91,7 @@
+ 	device.Firmware = availableDeviceInfo.FirmwareVersion
+ 	device.RotationSpeed = availableDeviceInfo.RotationRate
 -	device.Capacity = availableDeviceInfo.Capacity()
 +	if capacity := availableDeviceInfo.Capacity(); capacity > 0 {
 +		device.Capacity = capacity
 +	}
+ 	device.FormFactor = availableDeviceInfo.FormFactor.Name
+ 	device.SmartSupport = availableDeviceInfo.SmartSupport.Supported()
