@@ -10,6 +10,17 @@
 
   customManagers: [
     {
+      customType: 'regex',
+      managerFilePatterns: ['/^overlays\\/patches\\/[^/]+\\.nix$/', '/^modules\\/.*\\.nix$/'],
+      matchStrings: [
+        '# renovate: github-pr-patch=(?<depName>(?<repo>[\\w.-]+/[\\w.-]+)/pull/(?<pr>[0-9]+))\\s+head = "(?<currentDigest>[a-f0-9]{40})";',
+      ],
+      packageNameTemplate: '{{{repo}}}/pulls/{{{pr}}}',
+      datasourceTemplate: 'custom.github-pr-head',
+      currentValueTemplate: '1',
+      depTypeTemplate: 'github-pr-patch',
+    },
+    {
       // Track conventional GitHub source tags without per-package annotations.
       customType: 'regex',
       managerFilePatterns: ['/^packages\\/[^/]+\\/package\\.nix$/'],

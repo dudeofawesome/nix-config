@@ -76,7 +76,6 @@ in
   environment.systemPackages = with pkgs; [
     crun
     iptables
-    k3s
   ];
 
   virtualisation.containerd = {

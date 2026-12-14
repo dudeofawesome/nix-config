@@ -6,6 +6,11 @@ const update = JSON.parse(
   readFileSync(process.env.RENOVATE_POST_UPGRADE_COMMAND_DATA_FILE, 'utf8'),
 );
 const { depName, packageFile, newValue, newDigest } = update;
+if (update.depType === 'github-pr-patch') {
+  const { updatePatch } = await import('./renovate-pr-patch.mjs');
+  await updatePatch(update);
+  process.exit(0);
+}
 if (
   !/^[a-z0-9][a-z0-9-]*$/.test(depName) ||
   packageFile !== `packages/${depName}/package.nix`

@@ -12,6 +12,13 @@
         '{"releases": [$map($[0].versions, function($v) { {"version": $v.name} })]}',
       ],
     },
+    'github-pr-head': {
+      defaultRegistryUrlTemplate: 'https://api.github.com/repos/{{packageName}}',
+      transformTemplates: [
+        // GitHub timestamps PR activity; edits and comments can also restart the cooldown.
+        '{"releases": [{"version": "1", "digest": head.sha, "releaseTimestamp": updated_at}], "sourceUrl": base.repo.html_url, "changelogUrl": html_url}',
+      ],
+    },
     sparkle: {
       // Read the enclosure filenames: Fork's sparkle:version can differ from its download version.
       format: 'plain',

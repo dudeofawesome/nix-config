@@ -33,5 +33,15 @@
         installTools: { nix: {} },
       },
     },
+    {
+      matchDepTypes: ['github-pr-patch'],
+      postUpgradeTasks: {
+        commands: ['node scripts/renovate-nix-packages-update.mjs'],
+        dataFileTemplate: '{{{toJSON (toObject "depType" depType "depName" depName "packageFile" packageFile "newDigest" newDigest)}}}',
+        executionMode: 'update',
+        fileFilters: ['overlays/patches/*.nix', 'modules/**/*.nix'],
+        installTools: { nix: {} },
+      },
+    },
   ],
 }
