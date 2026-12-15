@@ -1302,16 +1302,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1795483292,
-        "narHash": "sha256-bDnM53NETfY+liZSEf+7a4jnkhrkAQPEt5RagZiuyqw=",
+        "lastModified": 1796961803,
+        "narHash": "sha256-A0zKDgo0NlOX3BwLrAuVr2sGslSVdTpXXAsZuAvsMpM=",
         "owner": "tangency-labs",
         "repo": "solidcraft",
-        "rev": "0f739fa76b159759c41dfdf01dc7d27b001cfbe8",
+        "rev": "4779e45a4dc7e81bded1b43a708281fc55cd3988",
         "type": "github"
       },
       "original": {
         "owner": "tangency-labs",
-        "ref": "v0.48.0",
+        "ref": "v0.61.0",
         "repo": "solidcraft",
         "type": "github"
       }
