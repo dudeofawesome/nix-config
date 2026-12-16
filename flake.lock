@@ -823,11 +823,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1797000870,
-        "narHash": "sha256-4tCBZHeOXaSTq3s02jDfzHdWT1zQue85Zxm+Uqr01cQ=",
+        "lastModified": 1797086506,
+        "narHash": "sha256-+/51drLT/1GLM3uQ4kJ4RRPvAbQqobXsJDlHuEI6F90=",
         "owner": "nix-community",
         "repo": "nix4vscode",
-        "rev": "7296813100df75fbc87b0566771f0a0bc33fadaf",
+        "rev": "8a22736628d49b778891348ef07fa5ae358ee050",
         "type": "github"
       },
       "original": {
