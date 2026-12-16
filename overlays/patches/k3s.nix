@@ -16,6 +16,18 @@ final: prev: {
               includes = [ "lib/fs/vfs/plugin.go" ];
               hash = "sha256-zaJf/30RbLcGPdbByOqobzvR4RhH4YPg7bLWh24NZwQ=";
             }; # renovate: end-pr-patch
+          # https://github.com/kubernetes/kubernetes/pull/141858: skip unsupported DRA health streams.
+          draHealthPatch =
+            let
+              # renovate: github-pr-patch=kubernetes/kubernetes/pull/141858
+              head = "4c7c2a5a52b35bfbb3fed772c9002855df99d5eb";
+              base = "bf628307442eb90f0c503e6c8f9525bce1f14aa6";
+            in
+            prev.fetchpatch {
+              url = "https://github.com/kubernetes/kubernetes/compare/${base}...${head}.diff";
+              excludes = [ "*_test.go" ];
+              hash = "sha256-2WPQ/OxBWX6FZjyMTyehJ4On+/qJruuPZB9CIj0uLI0=";
+            }; # renovate: end-pr-patch
         in
         (old.preBuild or "")
         + ''
@@ -28,6 +40,15 @@ final: prev: {
           else
             chmod u+w "$cadvisor/fs/vfs" "$cadvisor/fs/vfs/plugin.go"
             patch -d "$cadvisor" -p2 < ${bcachefsPatch}
+          fi
+
+          kubernetes=vendor/k8s.io/kubernetes
+          dra="$kubernetes/pkg/kubelet/cm/dra"
+          if grep -Fq 'func pickHealthService(' "$dra/plugin/dra_plugin_manager.go"; then
+            echo "warning: bundled kubelet already negotiates DRA health support; remove the K3s patch for PR #141858" >&2
+          else
+            chmod u+w "$dra" "$dra/plugin" "$dra/manager.go" "$dra/plugin/"{dra_plugin,dra_plugin_manager}.go
+            patch -d "$kubernetes" -p1 < ${draHealthPatch}
           fi
         '';
     };
