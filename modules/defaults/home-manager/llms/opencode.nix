@@ -44,6 +44,7 @@ in
           package = "opencode-auto-approval-plugin";
           options = {
             mode = "on-ask";
+            conversation.enabled = true;
             escalate = [
               {
                 action = "shell";
