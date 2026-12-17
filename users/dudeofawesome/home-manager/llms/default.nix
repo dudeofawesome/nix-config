@@ -10,6 +10,8 @@
 let
   inherit (pkgs.stdenv.hostPlatform) isDarwin;
 
+  agents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
+
   recordPrompt = pkgs.writeShellApplication {
     name = "claude-record-prompt";
     runtimeInputs = [ pkgs.jq ];
@@ -81,6 +83,10 @@ in
   sops.secrets = lib.mkIf (machine-class == "pc") {
     "users/dudeofawesome/orleans_inference/api_token" = { };
   };
+
+  home.packages = [
+    agents.hermes-desktop
+  ];
 
   programs = lib.mkIf (machine-class == "pc") {
     mcp = {
