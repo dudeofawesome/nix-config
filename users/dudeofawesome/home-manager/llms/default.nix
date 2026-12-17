@@ -194,7 +194,7 @@ in
       };
 
       settings = {
-        model = "openai/gpt-6.2-astra-fast#medium";
+        model = "openai/gpt-6.3-astra-fast#medium";
       };
     };
   };
