@@ -63,62 +63,55 @@ in
     # disable the nix-channel command, which leads to non-reproducible envs
     channel.enable = false;
 
-    settings =
-      let
-        substituters = [
-          "https://cache.nixos.org/"
-          "https://nix-community.cachix.org"
-          "https://cache.flakehub.com/"
-          "https://edge.cache.flakehub.com/"
-          "https://install.determinate.systems"
-        ];
-        extra-substituters = [
-          # nix-node by fontis
-          "https://fontis.cachix.org/"
-          # llm-agents
-          "https://cache.numtide.com"
-          # nixos-raspberrypi
-          "https://nixos-raspberrypi.cachix.org"
-        ];
-      in
-      {
-        experimental-features = [
-          "nix-command"
-          "flakes"
-        ];
-        use-xdg-base-directories = true;
+    settings = {
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
+      use-xdg-base-directories = true;
 
-        trusted-users = mkDarwinDefault ([
-          "root"
-          (
-            if (isLinux) then
-              "@wheel"
-            else if (isDarwin) then
-              "@admin"
-            else
-              abort "unsupported OS ${pkgs.stdenv.targetPlatform.config}"
-          )
-        ]);
+      trusted-users = mkDarwinDefault ([
+        "root"
+        (
+          if (isLinux) then
+            "@wheel"
+          else if (isDarwin) then
+            "@admin"
+          else
+            abort "unsupported OS ${pkgs.stdenv.targetPlatform.config}"
+        )
+      ]);
 
-        substituters = substituters;
-        extra-substituters = mkDarwinDefault extra-substituters;
-        extra-trusted-substituters = mkDarwinDefault extra-substituters;
-        extra-trusted-public-keys = mkDarwinDefault [
-          "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-          "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-          # nix-node by fontis
-          "fontis.cachix.org-1:r6CU2oXo4iozCVo09V+hjJSpFlbUxQW/rDHYlLJ03Og="
-          # llm-agents
-          "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
-          # nixos-raspberrypi
-          "nixos-raspberrypi.cachix.org-1:4iMO9LXa8BqhU+Rpg6LQKiGa2lsNh/j2oiYLNOQ5sPI="
-        ];
+      substituters = [
+        "https://cache.nixos.org/"
+        "https://nix-community.cachix.org"
+        "https://cache.flakehub.com/"
+        "https://edge.cache.flakehub.com/"
+        "https://install.determinate.systems"
+        # nix-node by fontis
+        "https://fontis.cachix.org/"
+        # llm-agents
+        "https://cache.numtide.com"
+        # nixos-raspberrypi
+        "https://nixos-raspberrypi.cachix.org"
+      ];
 
-        min-free = mkDarwinDefault (512 * 1024 * 1024);
-        max-free = mkDarwinDefault (3000 * 1024 * 1024);
+      extra-trusted-public-keys = mkDarwinDefault [
+        "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+        "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+        # nix-node by fontis
+        "fontis.cachix.org-1:r6CU2oXo4iozCVo09V+hjJSpFlbUxQW/rDHYlLJ03Og="
+        # llm-agents
+        "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+        # nixos-raspberrypi
+        "nixos-raspberrypi.cachix.org-1:4iMO9LXa8BqhU+Rpg6LQKiGa2lsNh/j2oiYLNOQ5sPI="
+      ];
 
-        builders-use-substitutes = mkDarwinDefault true;
-      };
+      min-free = mkDarwinDefault (512 * 1024 * 1024);
+      max-free = mkDarwinDefault (3000 * 1024 * 1024);
+
+      builders-use-substitutes = mkDarwinDefault true;
+    };
 
     # Entries here make package repos available via `nix shell <name>#<pkg>`
     registry =
