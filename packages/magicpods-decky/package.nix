@@ -14,13 +14,13 @@
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "magicpods-decky";
   # renovate: datasource=custom.decky depName=magicpods-decky packageName=MagicPods
-  version = "2.0.24";
+  version = "2.0.25";
 
-  artifactHash = "d95281ba5502cc8e5833ae8b4850aaf0d7d62a019e52852d706b6b1547981302";
+  artifactHash = "d06db1056c38c1217b502815edf4356681d8312c071f601cc2edb7b6e80998dd";
 
   src = fetchzip {
     url = "https://cdn.tzatzikiweeb.moe/file/steam-deck-homebrew/versions/${finalAttrs.artifactHash}.zip";
-    hash = "sha256-r5p1xqnKcYX/Fl9Hz4RlvqT7AIk71jATmP/ODecMmaU=";
+    hash = "sha256-UUmnnvUay3+qoM/F5PKghBIrg3oRSah9robasHCbgjU=";
   };
 
   dontConfigure = true;
