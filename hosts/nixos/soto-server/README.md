@@ -15,8 +15,19 @@ the photos live, hence the redundancy below.
 | Bay | Role                                            |
 | --- | ----------------------------------------------- |
 | 0–2 | ZFS 3-way mirror `storage` (encrypted)          |
-| 3   | cold spare, not in any pool                     |
-| 4   | offsite backup disk currently at home (A or B)  |
+| 3–4 | empty; an offsite backup disk while it refreshes |
+
+The cold spare is on the shelf. Which serial is where, and which WD enclosure
+each disk came from:
+
+| Serial   | Role                 | Enclosure |
+| -------- | -------------------- | --------- |
+| Z2HGS6JT | mirror, bay 0        | easystore |
+| Z2HK5GJT | mirror, bay 1        | easystore |
+| 9MGG9K1K | mirror, bay 2        | Elements  |
+| 9MGG29RK | cold spare (shelf)   | Elements  |
+| 9MGHW68U | offsite backup A     | Elements  |
+| 9MGHVVGU | offsite backup B     | Elements  |
 
 The NVMe holds the ESP, a 240 GB encrypted bcachefs root and, in the remaining
 space, an L2ARC for the pool. Layout and rationale: [disko.nix](disko.nix).

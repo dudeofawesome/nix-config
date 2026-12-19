@@ -11,8 +11,11 @@
 #
 #   3x 14 TB HDD behind the PERC H730 (bays 0-2, passthrough disks)
 #     ZFS 3-way mirror `storage`, natively encrypted with the same passphrase as
-#     the root filesystem. Bays 3 and 4 are deliberately NOT here: bay 3 is the
-#     cold spare, bay 4 holds whichever offsite backup disk is at home.
+#     the root filesystem. The other bays are left out on purpose: an offsite
+#     backup disk (offsite-backup.nix) goes into any free bay only while it
+#     refreshes, and the cold spare lives on the shelf. Replacing a failed
+#     member: swap the disk, `zpool replace`, then update its path below (only
+#     disko uses these paths; ZFS finds members by their own labels).
 #     The pool's root dataset is mounted at /storage and owned by josh, so
 #     folders can be made there directly; only things that need their own
 #     properties are separate datasets. Ownership is set once, at
@@ -106,7 +109,7 @@ in
       };
 
       hdd0 = zfsDisk { device = "/dev/disk/by-id/ata-WDC_WD140EMFZ-11A0WA0_Z2HGS6JT"; };
-      hdd1 = zfsDisk { device = "/dev/disk/by-id/ata-WDC_WD140EDFZ-11A0VA0_9MGG29RK"; };
+      hdd1 = zfsDisk { device = "/dev/disk/by-id/ata-WDC_WD140EMFZ-11A0WA0_Z2HK5GJT"; };
       hdd2 = zfsDisk { device = "/dev/disk/by-id/ata-WDC_WD140EDFZ-11A0VA0_9MGG9K1K"; };
     };
 
