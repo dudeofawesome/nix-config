@@ -36,12 +36,11 @@ let
       # Bay LEDs. The kernel exposes the backplane's slots under
       # /sys/class/enclosure, and on this PERC in passthrough mode a disk's
       # SCSI target id is its slot number.
+      enclosure=""
       slot=""
       led() {
-        [ -n "$slot" ] || return 0
-        for e in /sys/class/enclosure/*; do
-          if [ -e "$e/$slot/$1" ]; then echo "$2" > "$e/$slot/$1" || true; fi
-        done
+        [ -n "$enclosure" ] || return 0
+        [ -e "$enclosure/$slot/$1" ] && echo "$2" > "$enclosure/$slot/$1" || true
       }
       failed() {
         echo "offsite backup to $pool FAILED; leaving the pool exported" >&2
@@ -54,8 +53,20 @@ let
       zpool import -N "$pool"
       disk=$(zpool list -vHP "$pool" | awk 'NR == 2 { print $1 }')
       blk=$(basename "$(readlink -f "$disk")" | sed 's/[0-9]*$//')
-      slot=$(basename "$(readlink -f "/sys/block/$blk/device")" | cut -d: -f3)
-      echo "$pool is $disk in bay $slot"
+      addr=$(basename "$(readlink -f "/sys/block/$blk/device")") # host:channel:target:lun
+      # Only a disk on the same SCSI host and channel as a backplane is in a
+      # bay; a USB disk has its own host, and its target id is not a slot.
+      for e in /sys/class/enclosure/*; do
+        if [ "$(basename "$e" | cut -d: -f1-2)" = "$(echo "$addr" | cut -d: -f1-2)" ]; then
+          enclosure=$e
+          slot=$(echo "$addr" | cut -d: -f3)
+        fi
+      done
+      if [ -n "$enclosure" ]; then
+        echo "$pool is $disk in bay $slot"
+      else
+        echo "$pool is $disk (not in a bay; no LED)"
+      fi
       led locate 0
       led fault 0
 
