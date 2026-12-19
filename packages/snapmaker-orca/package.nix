@@ -17,7 +17,7 @@
 let
   pname = "snapmaker-orca";
   # renovate: datasource=github-releases depName=snapmaker-orca packageName=Snapmaker/OrcaSlicer
-  version = "2.4.1";
+  version = "2.4.2";
   darwinHash = "sha256-elkIMKOYNdEDzQDwb1WOsDMvtP7adh6Tl3JMVUcggV8=";
   linuxHash = "sha256-K1EX4i0Eo6J7zfxahzxV0o/zt86XIZRt4fE0+pfSzAY=";
 
