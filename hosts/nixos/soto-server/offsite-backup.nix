@@ -42,15 +42,18 @@ let
         [ -n "$enclosure" ] || return 0
         [ -e "$enclosure/$slot/$1" ] && echo "$2" > "$enclosure/$slot/$1" || true
       }
+      imported=""
       failed() {
-        echo "offsite backup to $pool FAILED; leaving the pool exported" >&2
-        zpool export "$pool" 2>/dev/null || true
+        echo "offsite backup to $pool FAILED" >&2
+        # Only export a pool this run imported; one imported by hand stays put.
+        if [ -n "$imported" ]; then zpool export "$pool" 2>/dev/null || true; fi
         led fault 1
       }
       trap failed ERR
 
       echo "importing $pool"
       zpool import -N "$pool"
+      imported=1
       disk=$(zpool list -vHP "$pool" | awk 'NR == 2 { print $1 }')
       blk=$(basename "$(readlink -f "$disk")" | sed 's/[0-9]*$//')
       addr=$(basename "$(readlink -f "/sys/block/$blk/device")") # host:channel:target:lun
