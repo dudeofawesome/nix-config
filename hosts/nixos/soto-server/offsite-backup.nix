@@ -4,8 +4,12 @@
 # port (a bay works too). When one appears, udev starts
 # `offsite-backup@backup-a.service`, which imports the pool, replicates every
 # `storage` dataset as raw (still encrypted) incremental sends, scrubs the
-# disk, exports the pool and logs "complete; the disk can be removed"
-# (`journalctl -u 'offsite-backup@*'`). Unplug after that line. In a bay, the
+# disk, exports the pool and logs "complete; the disk can be removed". To
+# know when this run is done, check `systemctl status offsite-backup@backup-a`
+# (`activating` while it runs, `inactive (dead) since <time>` after this
+# run's export, `failed` on failure), or follow only new lines with
+# `journalctl -f -n 0 -u offsite-backup@backup-a` started before plugging in.
+# Plain `journalctl -u` also shows earlier runs' "complete" lines. In a bay, the
 # carrier's status LED also blinks green when done and amber on failure; a
 # USB disk has no LED.
 #

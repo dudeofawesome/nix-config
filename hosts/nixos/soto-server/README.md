@@ -55,11 +55,15 @@ encryption").
   `storage/backups/soto-ssd`, taken from read-only bcachefs snapshots:
   [ssd-state-backup.nix](ssd-state-backup.nix).
 - Offsite disks `backup-a` / `backup-b` stay in their WD Elements enclosures:
-  plug one into a USB 3 port, wait for `journalctl -u 'offsite-backup@*'` to
-  say "complete; the disk can be removed", unplug it. The first fill of 2.6 TB
-  took about 5 h plus a 4 h scrub; later runs send only the changes, plus the
-  scrub. They also work in a bay. Creating a new offsite disk (over USB only)
-  is documented in [offsite-backup.nix](offsite-backup.nix).
+  plug one into a USB 3 port and check the run with
+  `systemctl status offsite-backup@backup-a` (or `@backup-b`): `activating`
+  while it replicates and scrubs, `inactive (dead) since <time>` once this
+  run has exported the disk, `failed` if it failed. Unplug only when the
+  "since" time is after you plugged it in. Don't go by an old
+  "complete" line in `journalctl`: it keeps earlier runs. The first fill of
+  2.6 TB took about 5 h plus a 4 h scrub; later runs send only the changes,
+  plus the scrub. They also work in a bay. Creating a new offsite disk (over
+  USB only) is documented in [offsite-backup.nix](offsite-backup.nix).
 
 ## Maintenance
 
