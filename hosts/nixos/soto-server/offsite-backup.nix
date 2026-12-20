@@ -1,18 +1,24 @@
 # Offsite backup disks: single-disk ZFS pools named `backup-a` / `backup-b`.
 #
-# Slide one into a free bay and udev starts `offsite-backup@backup-a.service`,
-# which imports the pool, replicates every `storage` dataset as raw (still
-# encrypted) incremental sends, scrubs the disk, exports the pool and logs a
-# completion line. When it is done the bay's status LED (the right one on
-# the carrier) blinks green twice a second, Dell's "identify" pattern: pull
-# the disk and the backplane clears it. If it failed, the same LED blinks
-# amber instead; `journalctl -u 'offsite-backup@*'` has the details.
+# The disks live in their original WD Elements enclosures and plug into a USB 3
+# port (a bay works too). When one appears, udev starts
+# `offsite-backup@backup-a.service`, which imports the pool, replicates every
+# `storage` dataset as raw (still encrypted) incremental sends, scrubs the
+# disk, exports the pool and logs "complete; the disk can be removed"
+# (`journalctl -u 'offsite-backup@*'`). Unplug after that line. In a bay, the
+# carrier's status LED also blinks green when done and amber on failure; a
+# USB disk has no LED.
 #
-# Creating a new backup disk (once, on the server, with the disk in a bay):
+# Create a backup pool through the enclosure, never in a bay: the Elements
+# bridge hides the last 32 MiB of the disk, so a pool made in a bay (sized to
+# the whole disk) cannot be read over USB. One made over USB fits in a bay.
+# Once, on the server, with the disk plugged in over USB:
 #   zpool create -o ashift=12 -O compression=zstd -O atime=off -O canmount=off \
-#     -O mountpoint=none backup-a /dev/disk/by-id/ata-<model>_<serial>
+#     -O mountpoint=none backup-a /dev/disk/by-id/usb-WD_Elements_<id>-0:0
 #   zpool export backup-a
-# then re-insert it (or `systemctl start offsite-backup@backup-a`).
+# Creating the pool fires the udev trigger while it is still imported, so that
+# first run fails harmlessly; after the export, re-plug the disk (or
+# `udevadm trigger --action=add /dev/sdX1`) to start the first fill.
 { config, pkgs, ... }:
 let
   offsite-backup = pkgs.writeShellApplication {

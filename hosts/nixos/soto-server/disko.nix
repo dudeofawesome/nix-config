@@ -11,9 +11,9 @@
 #
 #   3x 14 TB HDD behind the PERC H730 (bays 0-2, passthrough disks)
 #     ZFS 3-way mirror `storage`, natively encrypted with the same passphrase as
-#     the root filesystem. The other bays are left out on purpose: an offsite
-#     backup disk (offsite-backup.nix) goes into any free bay only while it
-#     refreshes, and the cold spare lives on the shelf. Replacing a failed
+#     the root filesystem. The offsite backup disks (offsite-backup.nix)
+#     connect over USB in their enclosures, and the cold spare lives on the
+#     shelf. Replacing a failed
 #     member: swap the disk, `zpool replace`, then update its path below (only
 #     disko uses these paths; ZFS finds members by their own labels).
 #     The pool's root dataset is mounted at /storage and owned by josh, so

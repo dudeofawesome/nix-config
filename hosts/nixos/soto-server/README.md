@@ -15,7 +15,7 @@ the photos live, hence the redundancy below.
 | Bay | Role                                            |
 | --- | ----------------------------------------------- |
 | 0–2 | ZFS 3-way mirror `storage` (encrypted)          |
-| 3–4 | empty; an offsite backup disk while it refreshes |
+| 3–7 | empty (blanks)                                   |
 
 The cold spare is on the shelf. Which serial is where, and which WD enclosure
 each disk came from:
@@ -54,11 +54,12 @@ encryption").
 - Hourly restic backup of the SSD's state (`/var/lib`, `/home`, `/etc/ssh`) into
   `storage/backups/soto-ssd`, taken from read-only bcachefs snapshots:
   [ssd-state-backup.nix](ssd-state-backup.nix).
-- Offsite disks `backup-a` / `backup-b`: insert one, wait for the bay's status
-  LED to blink green fast (blinking amber means it failed; `journalctl -u
-  'offsite-backup@*'` has the details), pull it. First fill is the whole pool;
-  later runs are incremental plus a scrub, about 1.5 h. Creating a new offsite
-  disk is documented in [offsite-backup.nix](offsite-backup.nix).
+- Offsite disks `backup-a` / `backup-b` stay in their WD Elements enclosures:
+  plug one into a USB 3 port, wait for `journalctl -u 'offsite-backup@*'` to
+  say "complete; the disk can be removed", unplug it. The first fill of 2.6 TB
+  took about 5 h plus a 4 h scrub; later runs send only the changes, plus the
+  scrub. They also work in a bay. Creating a new offsite disk (over USB only)
+  is documented in [offsite-backup.nix](offsite-backup.nix).
 
 ## Maintenance
 
