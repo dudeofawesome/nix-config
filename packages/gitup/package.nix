@@ -9,10 +9,10 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gitup";
-  version = "1.5.0";
+  version = "1.6.0";
   src = fetchurl {
     url = "https://github.com/git-up/GitUp/releases/download/v${finalAttrs.version}/GitUp.zip";
-    hash = "sha256-Xh2RXtUzM04WkfnAHrPLnS5fRZ+3qiYxtxEg/1mtWFs=";
+    hash = "sha256-HOwpSaGUTZfPxq72tbWZby/T0P/aVW2htsiYn2Kb/yI=";
   };
 
   sourceRoot = ".";
