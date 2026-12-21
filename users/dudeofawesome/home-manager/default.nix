@@ -110,6 +110,7 @@ with pkgs.stdenv.targetPlatform;
 
         (lib.optionals osConfig.host.roles.gaming [
           inputs.gale.packages.${pkgs.stdenv.hostPlatform.system}.gale
+          er-save-manager
         ])
 
         (lib.optionals isLinux [ isd ])

@@ -83,7 +83,7 @@ in
     };
 
     opencode = {
-      enable = osConfig.host.roles.desktop;
+      enable = osConfig.host.roles.dev;
 
       context = ''
         ${builtins.readFile ./user-memory.md}

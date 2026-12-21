@@ -18,6 +18,7 @@
     };
 
     programs = {
+      kubectl.enable = osConfig.host.roles.dev;
       kubeconfig = {
         enable = osConfig.host.roles.dev;
         users = {

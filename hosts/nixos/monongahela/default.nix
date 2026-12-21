@@ -6,6 +6,11 @@
     ((import ../../../users/lauren).os.linux)
   ];
 
+  host.roles = {
+    desktop = true;
+    dev = true;
+  };
+
   sops.secrets."hosts/nixos/monongahela/ssh-keys/dudeofawesome_nix-config/private" = {
     sopsFile = ./secrets.yaml;
     path = "/home/dudeofawesome/.ssh/github_dudeofawesome_nix-config_ed25519";

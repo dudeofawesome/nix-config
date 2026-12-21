@@ -19,6 +19,8 @@
     ./clevis.nix
   ];
 
+  host.roles.server = true;
+
   networking = {
     hostId = "fc5629ed"; # head -c 8 /etc/machine-id
     firewall.enable = false;

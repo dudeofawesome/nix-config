@@ -1,8 +1,6 @@
 {
   os,
-  lib,
   doa-lib,
-  config,
   ...
 }:
 {
@@ -21,7 +19,6 @@
   ];
 
   programs = {
-    kubectl.enable = true;
     ssh.enableDefaultConfig = false; # hides deprecation warning
   };
 

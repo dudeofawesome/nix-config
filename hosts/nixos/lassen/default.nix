@@ -18,6 +18,11 @@
     ./clevis.nix
   ];
 
+  host.roles = {
+    desktop = true;
+    gaming = true;
+  };
+
   # Jovian's Game Mode starts Steam Big Picture in Gamescope directly at boot.
   jovian = {
     devices.steamdeck = {
@@ -57,11 +62,6 @@
   # };
 
   home-manager.users.dudeofawesome = {
-    home.packages = with pkgs; [
-      er-save-manager
-      pkgs-unstable.gale
-    ];
-
     # TODO: remove this once fixed upstream
     # The packaged launcher uses Exec=gale, dropping login callback URLs.
     xdg.desktopEntries.Gale = {
@@ -77,17 +77,6 @@
         "x-scheme-handler/gale"
       ];
       settings.StartupWMClass = "gale";
-    };
-
-    programs = {
-      vscode.enable = lib.mkForce false;
-      zed-editor.enable = lib.mkForce false;
-      fish.generateCompletions = false;
-      kubectl.enable = lib.mkForce false;
-      kubeconfig.enable = lib.mkForce false;
-      codex.enable = lib.mkForce false;
-      opencode.enable = lib.mkForce false;
-      openscad.enable = lib.mkForce false;
     };
   };
 
