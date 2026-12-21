@@ -2,6 +2,7 @@
   pkgs,
   pkgs-unstable,
   lib,
+  osConfig,
   ...
 }:
 {
@@ -14,7 +15,7 @@
     };
 
     programs.aerospace = {
-      enable = true;
+      enable = osConfig.host.roles.desktop;
       package = pkgs-unstable.aerospace;
       launchd.enable = true;
 

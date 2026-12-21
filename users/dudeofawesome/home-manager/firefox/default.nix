@@ -3,8 +3,8 @@
   lib,
   pkgs,
   pkgs-unstable,
-  machine-class,
   config,
+  osConfig,
   ...
 }:
 let
@@ -12,7 +12,7 @@ let
 in
 {
   programs.firefox = {
-    enable = machine-class == "pc";
+    enable = osConfig.host.roles.desktop;
     package = lib.mkIf pkgs.stdenv.targetPlatform.isDarwin null;
 
     configPath =

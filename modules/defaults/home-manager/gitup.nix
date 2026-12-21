@@ -1,13 +1,13 @@
 {
   pkgs,
   lib,
-  config,
+  osConfig,
   ...
 }:
 {
   config = lib.mkIf pkgs.stdenv.targetPlatform.isDarwin {
     programs.gitup = {
-      enable = true;
+      enable = osConfig.host.roles.dev;
 
       externalTerminal = "iTerm";
       diffGeneration = "ignoreWhitespaceAmount";

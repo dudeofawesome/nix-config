@@ -16,7 +16,7 @@ with lib;
   ];
 
   programs.vscode = {
-    enable = lib.mkDefault (machine-class == "pc");
+    enable = osConfig.host.roles.dev;
 
     mutableUserSettings = ./vscode-settings.jsonc;
 

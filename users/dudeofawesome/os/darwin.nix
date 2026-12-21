@@ -2,7 +2,7 @@
   pkgs,
   lib,
   users,
-  machine-class,
+  osConfig,
   ...
 }:
 {
@@ -27,24 +27,33 @@
           };
         };
       in
-      [
-        "1password"
-        "affinity-designer"
-        "affinity-photo"
-        "arduino"
-        "balenaetcher"
-        "dash"
-        "docker-desktop"
-        "firefox"
-        "logitech-g-hub"
-        "lulu"
-        (noQuarantine "middleclick")
-        "parsec"
-        "plex"
-        "plexamp"
-        "private-internet-access"
-        "steam"
-        "workman"
+      lib.flatten [
+        (lib.optionals osConfig.host.roles.desktop [
+          # https://github.com/NixOS/nixpkgs/issues/254944
+          "1password"
+          "affinity-designer"
+          "affinity-photo"
+          "balenaetcher"
+          "firefox"
+          "logitech-g-hub"
+          "lulu"
+          (noQuarantine "middleclick")
+          "parsec"
+          "plex"
+          "plexamp"
+          "private-internet-access"
+          "workman"
+        ])
+
+        (lib.optionals osConfig.host.roles.dev [
+          "arduino"
+          "dash"
+          "docker-desktop"
+        ])
+
+        (lib.optionals osConfig.host.roles.gaming [
+          "steam"
+        ])
       ];
     masApps = {
       # "1password for Safari" = 1569813296;
