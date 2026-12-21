@@ -9,6 +9,7 @@ Patches and overrides should look to include an expiry condition when they are i
 
 - link to upstream PR
 - ensure renovate will keep patch up-to-date
+- nix should warn when the patch should be expired
 
 <!-- TODO: replace this link with a copy of the doc in references/ -->
 
