@@ -16,11 +16,11 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "postico";
   version = "2.3-dev";
   # renovate: datasource=custom.sparkle depName=postico packageName=postico
-  build = "9824";
+  build = "9830";
 
   src = fetchurl {
     url = "https://downloads.eggerapps.at/postico/postico-${finalAttrs.build}.dmg";
-    hash = "sha256-SozZfJC7mdGSe8n7IIvapRkNDbTDldcZ0scY7j2Duak=";
+    hash = "sha256-bVlCaLeDBHn3zW8I6vVCjho989rhaXobiwVwVpVzbWw=";
   };
 
   sourceRoot = ".";
