@@ -1,11 +1,12 @@
 {
+  lib,
   config,
   osConfig,
   ...
 }:
 {
   config = {
-    sops.secrets = {
+    sops.secrets = lib.mkIf osConfig.host.roles.dev {
       "users/dudeofawesome/kubeconfig/users/dudeofawesome/client-certificate-data" = { };
       "users/dudeofawesome/kubeconfig/users/dudeofawesome/client-key-data" = { };
 
