@@ -8,11 +8,11 @@
 
 let
   pname = "er-save-manager";
-  version = "2.7.1";
+  version = "2.8.0";
 
   src = fetchurl {
     url = "https://github.com/Hapfel1/er-save-manager/releases/download/v${version}/er-save-manager_${version}_Linux.AppImage";
-    hash = "sha256-TKtV0VfSj3PoX3uWnItDlFeOuVoREdNoMIzIZ7jMUvU=";
+    hash = "sha256-E/1ip9VyOLdX96swqeiskXd+FmU0HIJLZ7Mfg5ccTWA=";
   };
 
   appimageContents = appimageTools.extractType2 {
