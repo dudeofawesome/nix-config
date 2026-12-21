@@ -1,4 +1,5 @@
 {
+  inputs,
   pkgs,
   pkgs-unstable,
   lib,
@@ -62,16 +63,22 @@ with pkgs.stdenv.targetPlatform;
         (lib.optionals osConfig.host.roles.dev [
           act
           awscli2
-          (lib.optional (should_install_dive) dive)
+          (lib.optional should_install_dive dive)
           watchman
           pkgs-unstable.bruno
           drawio
           d2
           opentofu
+
+          (lib.optionals isDarwin [
+            cyberduck
+            hexfiend
+          ])
         ])
 
         (lib.optionals osConfig.host.roles.cad [
           snapmaker-orca
+          solidcraft
         ])
 
         (lib.optionals osConfig.host.roles.desktop [
@@ -84,13 +91,10 @@ with pkgs.stdenv.targetPlatform;
           ])
 
           (lib.optionals isDarwin [
-            cyberduck
             hammerspoon
-            hexfiend
             keka
             launchcontrol
             pkgs-unstable.raycast
-            solidcraft
             pkgs-unstable.typora
           ])
 
@@ -102,6 +106,10 @@ with pkgs.stdenv.targetPlatform;
             else
               abort "unsupported OS ${pkgs.stdenv.targetPlatform.config}"
           )
+        ])
+
+        (lib.optionals osConfig.host.roles.gaming [
+          inputs.gale.packages.${pkgs.stdenv.hostPlatform.system}.gale
         ])
 
         (lib.optionals isLinux [ isd ])
