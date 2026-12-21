@@ -15,10 +15,10 @@
 stdenv.mkDerivation (finalAttrs: {
   pname = "git-fork";
   # renovate: datasource=custom.sparkle depName=git-fork packageName=git-fork
-  version = "2.72.0";
+  version = "2.73.0";
   src = fetchurl {
     url = "https://cdn.fork.dev/mac/Fork-${finalAttrs.version}.dmg";
-    hash = "sha256-vD4EnWOCDSkPhkBM9JNkaLafEi75QoaHiz6WQNR7/zc=";
+    hash = "sha256-kLHfBe9e/CbwBSMNyDcUxEMSSZQpeKLCwnX+4qVcjBs=";
   };
 
   sourceRoot = ".";
