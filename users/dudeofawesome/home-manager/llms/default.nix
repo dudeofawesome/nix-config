@@ -4,6 +4,7 @@
   pkgs,
   pkgs-unstable,
   config,
+  osConfig,
   machine-class,
   ...
 }:
@@ -23,7 +24,7 @@ in
 
   programs = lib.mkIf (machine-class == "pc") {
     mcp = {
-      enable = true;
+      enable = osConfig.host.roles.desktop;
       servers = {
         kubernetes.command = lib.getExe pkgs.kubernetes-mcp-server;
         # github
@@ -52,7 +53,7 @@ in
     };
 
     codex = {
-      enable = true;
+      enable = osConfig.host.roles.dev;
 
       # Select with: codex --profile orleans --model <served-model-id>
       profiles.orleans = {
@@ -82,7 +83,7 @@ in
     };
 
     opencode = {
-      enable = true;
+      enable = osConfig.host.roles.desktop;
 
       context = ''
         ${builtins.readFile ./user-memory.md}

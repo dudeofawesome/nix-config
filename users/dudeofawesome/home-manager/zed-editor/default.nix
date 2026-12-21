@@ -1,7 +1,12 @@
-{ lib, pkgs-unstable, ... }:
+{
+  lib,
+  pkgs-unstable,
+  osConfig,
+  ...
+}:
 {
   programs.zed-editor = {
-    enable = true;
+    enable = osConfig.host.roles.desktop;
     package = pkgs-unstable.zed-editor;
 
     # enableMcpIntegration = true;

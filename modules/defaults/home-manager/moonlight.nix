@@ -1,7 +1,7 @@
-{ ... }:
+{ osConfig, ... }:
 {
   programs.moonlight = {
-    enable = true;
+    enable = with osConfig.host.roles; desktop || gaming;
 
     resolution = "1080";
     fps = 60;

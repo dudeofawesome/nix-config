@@ -1,11 +1,10 @@
 {
-  lib,
   config,
-  machine-class,
+  osConfig,
   ...
 }:
 {
-  config = lib.mkIf (machine-class == "pc") {
+  config = {
     sops.secrets = {
       "users/dudeofawesome/kubeconfig/users/dudeofawesome/client-certificate-data" = { };
       "users/dudeofawesome/kubeconfig/users/dudeofawesome/client-key-data" = { };
@@ -19,7 +18,7 @@
 
     programs = {
       kubeconfig = {
-        enable = true;
+        enable = osConfig.host.roles.dev;
         users = {
           dudeofawesome.exec = {
             command = "kubectl-oidc_login";

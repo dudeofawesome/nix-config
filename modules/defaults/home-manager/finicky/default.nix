@@ -1,7 +1,7 @@
-{ lib, ... }:
+{ lib, osConfig, ... }:
 {
   programs.finicky = {
-    enable = true;
+    enable = osConfig.host.roles.desktop;
     settings = lib.mkDefault (builtins.readFile ./finicky.ts);
   };
 }

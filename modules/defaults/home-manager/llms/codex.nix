@@ -3,7 +3,6 @@
   lib,
   pkgs,
   machine-class,
-  config,
   ...
 }:
 {

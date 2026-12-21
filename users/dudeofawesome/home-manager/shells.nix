@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, osConfig, ... }:
 {
   programs = {
     atuin = {
@@ -15,12 +15,12 @@
     moor.enable = true;
 
     devenv = {
-      enable = true;
+      enable = osConfig.host.roles.dev;
       enableFishIntegration = true;
     };
 
     process-compose = {
-      enable = true;
+      enable = osConfig.host.roles.dev;
 
       settings = {
         theme = "Default";

@@ -59,31 +59,24 @@ with pkgs.stdenv.targetPlatform;
       in
       with pkgs;
       lib.flatten [
-        act
-        awscli2
-        (lib.optional (should_install_dive) dive)
-        watchman
-
-        (lib.optionals (isLinux) [ isd ])
-
-        (lib.optionals (machine-class == "pc") ([
-          # https://github.com/NixOS/nixpkgs/issues/254944
-          # TODO: investigate using an activation script to copy the .app to /Applications
+        (lib.optionals osConfig.host.roles.dev [
+          act
+          awscli2
+          (lib.optional (should_install_dive) dive)
+          watchman
           pkgs-unstable.bruno
           drawio
           d2
-          losslesscut-bin
           opentofu
+        ])
+
+        (lib.optionals osConfig.host.roles.cad [
           snapmaker-orca
+        ])
+
+        (lib.optionals osConfig.host.roles.desktop [
+          losslesscut-bin
           spotify
-          (
-            if isLinux then
-              tailscale
-            else if isDarwin then
-              pkgs-unstable.tailscale-gui
-            else
-              abort "unsupported OS ${pkgs.stdenv.targetPlatform.config}"
-          )
 
           (lib.optionals isLinux [
             pkgs-unstable.cider-2
@@ -100,7 +93,18 @@ with pkgs.stdenv.targetPlatform;
             solidcraft
             pkgs-unstable.typora
           ])
-        ]))
+
+          (
+            if isLinux then
+              tailscale
+            else if isDarwin then
+              pkgs-unstable.tailscale-gui
+            else
+              abort "unsupported OS ${pkgs.stdenv.targetPlatform.config}"
+          )
+        ])
+
+        (lib.optionals isLinux [ isd ])
       ];
 
     keyboard = {
@@ -137,7 +141,7 @@ with pkgs.stdenv.targetPlatform;
     };
 
     _1password-gui = {
-      enable = machine-class == "pc";
+      enable = osConfig.host.roles.desktop;
       package = pkgs-unstable._1password-gui;
 
       extraConfig = {
@@ -174,8 +178,8 @@ with pkgs.stdenv.targetPlatform;
       ];
     };
 
-    postico.enable = pkgs.stdenv.targetPlatform.isDarwin && machine-class == "pc";
-    openscad.enable = machine-class == "pc";
+    postico.enable = pkgs.stdenv.targetPlatform.isDarwin && osConfig.host.roles.dev;
+    openscad.enable = osConfig.host.roles.cad;
 
     dock = {
       enable = true;
@@ -199,7 +203,7 @@ with pkgs.stdenv.targetPlatform;
     };
 
     awscli = {
-      enable = true;
+      enable = osConfig.host.roles.dev;
       settings =
         let
           op_aws = "${config.home.homeDirectory}/${config.home.file._1password-awscli.target}";
@@ -230,22 +234,22 @@ with pkgs.stdenv.targetPlatform;
         };
     };
 
-    docker-desktop.enable = true;
+    docker-desktop.enable = osConfig.host.roles.dev;
 
-    thaw.enable = true;
+    thaw.enable = osConfig.host.roles.desktop;
 
     signal-desktop = {
-      enable = machine-class == "pc";
+      enable = osConfig.host.roles.desktop;
       package = pkgs-unstable.signal-desktop;
     };
-    discord.enable = machine-class == "pc";
+    discord.enable = with osConfig.host.roles; desktop || gaming;
 
-    tableplus.enable = machine-class == "pc";
+    tableplus.enable = osConfig.host.roles.dev;
   };
 
   services = {
     darkman = lib.mkIf isLinux {
-      enable = true;
+      enable = with osConfig.host.roles; desktop || gaming;
       settings = {
         usegeoclue = true;
         dbusserver = true;
