@@ -9,7 +9,12 @@
     ../../../modules/defaults/headful/gaming.darwin.nix
   ];
 
-  environment.systemPackages = [ inputs.gale.packages.${pkgs.stdenv.hostPlatform.system}.gale ];
+  host.roles = {
+    cad = true;
+    desktop = true;
+    dev = true;
+    gaming = true;
+  };
 
   determinateNix = {
     distributedBuilds = true;
