@@ -1,6 +1,7 @@
 inputs: system:
 let
   lib = inputs.nixpkgs-linux-stable.lib;
+  inherit (lib.systems.elaborate system) isDarwin;
   args = {
     inherit system;
     config.allowUnfree = true;
@@ -9,9 +10,14 @@ let
 in
 {
   pkgs-stable =
-    if (lib.hasSuffix "-darwin" system) then
+    if isDarwin then
       (import inputs.nixpkgs-darwin-stable args)
     else
       (import inputs.nixpkgs-linux-stable args);
-  pkgs-unstable = import inputs.nixpkgs-unstable args;
+  pkgs-unstable = import inputs.nixpkgs-unstable (
+    args
+    // {
+      overlays = args.overlays ++ [ (import ./patches/aerospace.nix) ];
+    }
+  );
 }
