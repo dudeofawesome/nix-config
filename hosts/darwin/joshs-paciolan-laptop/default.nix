@@ -9,6 +9,11 @@
     (lib.optional (machine-class == "pc") ../../../modules/presets/os/paciolan.nix)
   ];
 
+  host.roles = {
+    desktop = true;
+    dev = true;
+  };
+
   environment = {
     systemPackages = with pkgs; [
       # Utilities
