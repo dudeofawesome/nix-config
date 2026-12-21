@@ -59,62 +59,68 @@ with pkgs.stdenv.targetPlatform;
           || (with config; services.podman.enable || programs.docker-client.enable);
       in
       with pkgs;
-      lib.flatten [
-        (lib.optionals osConfig.host.roles.dev [
-          act
-          awscli2
-          (lib.optional should_install_dive dive)
-          watchman
-          pkgs-unstable.bruno
-          drawio
-          d2
-          opentofu
+      lib.pipe
+        [
+          isd
 
-          (lib.optionals isDarwin [
-            cyberduck
-            hexfiend
+          (lib.optionals osConfig.host.roles.dev [
+            act
+            awscli2
+            (lib.optional should_install_dive dive)
+            watchman
+            pkgs-unstable.bruno
+            drawio
+            d2
+            opentofu
+
+            (lib.optionals isDarwin [
+              cyberduck
+              hexfiend
+            ])
           ])
-        ])
 
-        (lib.optionals osConfig.host.roles.cad [
-          snapmaker-orca
-          solidcraft
-        ])
+          (lib.optionals osConfig.host.roles.cad [
+            snapmaker-orca
+            solidcraft
+          ])
 
-        (lib.optionals osConfig.host.roles.desktop [
-          losslesscut-bin
-          spotify
-
-          (lib.optionals isLinux [
-            pkgs-unstable.cider-2
+          (lib.optionals osConfig.host.roles.desktop [
+            losslesscut-bin
+            spotify
             piper
+
+            (lib.optionals isLinux [
+              pkgs-unstable.cider-2
+            ])
+
+            (lib.optionals isDarwin [
+              hammerspoon
+              keka
+              launchcontrol
+              pkgs-unstable.raycast
+              pkgs-unstable.typora
+            ])
+
+            tailscale
+            pkgs-unstable.tailscale-gui
           ])
 
-          (lib.optionals isDarwin [
-            hammerspoon
-            keka
-            launchcontrol
-            pkgs-unstable.raycast
-            pkgs-unstable.typora
+          (lib.optionals osConfig.host.roles.gaming [
+            (
+              if isLinux then
+                pkgs-unstable.gale
+              else
+                lib.warnIf (isDarwin && lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs-unstable.gale)
+                  "pkgs-unstable.gale supports ${pkgs.stdenv.hostPlatform.system}; switch to it and remove the Gale flake input."
+                  (inputs.gale.packages.${pkgs.stdenv.hostPlatform.system}.gale or [ ])
+            )
+            er-save-manager
           ])
-
-          (
-            if isLinux then
-              tailscale
-            else if isDarwin then
-              pkgs-unstable.tailscale-gui
-            else
-              abort "unsupported OS ${pkgs.stdenv.targetPlatform.config}"
-          )
-        ])
-
-        (lib.optionals osConfig.host.roles.gaming [
-          inputs.gale.packages.${pkgs.stdenv.hostPlatform.system}.gale
-          er-save-manager
-        ])
-
-        (lib.optionals isLinux [ isd ])
-      ];
+        ]
+        [
+          lib.flatten
+          (lib.filter (lib.meta.availableOn pkgs.stdenv.hostPlatform))
+        ];
 
     keyboard = {
       layout = "us";

@@ -4,6 +4,7 @@
   lib,
   machine-class,
   config,
+  osConfig,
   ...
 }:
 {
@@ -56,6 +57,8 @@
   };
 
   programs = {
+    kubectl.enable = osConfig.host.roles.dev;
+
     ssh = {
       settings = {
         "sftp-aws.paciolan.info" = {
