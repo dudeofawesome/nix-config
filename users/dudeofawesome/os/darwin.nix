@@ -2,7 +2,7 @@
   pkgs,
   lib,
   users,
-  osConfig,
+  config,
   ...
 }:
 {
@@ -28,7 +28,7 @@
         };
       in
       lib.flatten [
-        (lib.optionals osConfig.host.roles.desktop [
+        (lib.optionals config.host.roles.desktop [
           # https://github.com/NixOS/nixpkgs/issues/254944
           "1password"
           "affinity-designer"
@@ -45,13 +45,13 @@
           "workman"
         ])
 
-        (lib.optionals osConfig.host.roles.dev [
+        (lib.optionals config.host.roles.dev [
           "arduino"
           "dash"
           "docker-desktop"
         ])
 
-        (lib.optionals osConfig.host.roles.gaming [
+        (lib.optionals config.host.roles.gaming [
           "steam"
         ])
       ];

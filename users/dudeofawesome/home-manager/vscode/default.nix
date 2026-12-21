@@ -2,8 +2,8 @@
   pkgs,
   pkgs-unstable,
   lib,
-  machine-class,
   config,
+  osConfig,
   ...
 }:
 with lib;
