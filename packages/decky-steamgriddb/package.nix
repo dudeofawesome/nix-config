@@ -14,13 +14,13 @@
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "decky-steamgriddb";
   # renovate: datasource=custom.decky depName=decky-steamgriddb packageName=SteamGridDB
-  version = "1.8.1";
+  version = "1.9.0";
 
-  artifactHash = "e84f5b1f111af8862b06218479491fbf61036e1bfd9f16f93f9901e9b9ebc5e0";
+  artifactHash = "47f97308170fd28a0709875823b5c6ceade1ee6bbc4afb7b5d8cd2e9ed0c3dc1";
 
   src = fetchzip {
     url = "https://cdn.tzatzikiweeb.moe/file/steam-deck-homebrew/versions/${finalAttrs.artifactHash}.zip";
-    hash = "sha256-J/2vQhCAeBpWakz3jI3uihkrGNFCozYOLejTP4HVInU=";
+    hash = "sha256-YpS5zTQk4YYu88pL1Z9SpKN/C42A3YuTgUadM/MtTyU=";
   };
 
   dontConfigure = true;
