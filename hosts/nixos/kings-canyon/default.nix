@@ -18,6 +18,8 @@
     ./k3s-gpu.nix
   ];
 
+  host.roles.server = true;
+
   # Retain the repository deploy credential during the service migration.
   # Enroll kings-canyon as a recipient before installing (see README).
   sops.secrets."hosts/nixos/kings-canyon/ssh-keys/dudeofawesome_nix-config/private" = {

@@ -2,14 +2,14 @@
   inputs,
   lib,
   pkgs,
-  machine-class,
+  osConfig,
   ...
 }:
 let
   agents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
 in
 {
-  home.packages = lib.optionals (machine-class == "pc") [
+  home.packages = lib.optionals (osConfig.host.roles.dev) [
     agents.opencode2-desktop
     (pkgs.linkFarm "opencode-desktop-command" {
       "bin/opencode-desktop" = lib.getExe agents.opencode2-desktop;

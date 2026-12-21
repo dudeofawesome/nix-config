@@ -12,6 +12,10 @@
     ../../../modules/defaults/tang.nix
   ];
 
+  host.roles = {
+    server = true;
+  };
+
   sops.secrets."hosts/nixos/haleakala/ssh-keys/dudeofawesome_nix-config/private" = {
     sopsFile = ./secrets.yaml;
     path = "/home/dudeofawesome/.ssh/github_dudeofawesome_nix-config_ed25519";

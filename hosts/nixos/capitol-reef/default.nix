@@ -22,6 +22,8 @@
       ../../../modules/presets/os/doa-cluster
     ];
 
+  host.roles.server = true;
+
   nixpkgs.overlays = lib.mkAfter [
     (_final: prev: {
       raspberrypiWirelessFirmware = prev.raspberrypiWirelessFirmware.overrideAttrs {
