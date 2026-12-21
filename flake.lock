@@ -1296,23 +1296,19 @@
       }
     },
     "solidcraft": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs-unstable"
-        ]
-      },
+      "flake": false,
       "locked": {
-        "lastModified": 1795483292,
-        "narHash": "sha256-bDnM53NETfY+liZSEf+7a4jnkhrkAQPEt5RagZiuyqw=",
-        "owner": "tangency-labs",
-        "repo": "solidcraft",
-        "rev": "0f739fa76b159759c41dfdf01dc7d27b001cfbe8",
+        "lastModified": 1797820389,
+        "narHash": "sha256-JiDWq7m12GZdXOFEgnldGE5mfbMx/wxd0XajLgOx12U=",
+        "owner": "dudeofawesome",
+        "repo": "nixpkgs",
+        "rev": "b84e93d0aeb2c2ca6fddc42eb0e3243b50a61dcf",
         "type": "github"
       },
       "original": {
-        "owner": "tangency-labs",
-        "ref": "v0.48.0",
-        "repo": "solidcraft",
+        "owner": "dudeofawesome",
+        "ref": "test/solidcraft-darwin",
+        "repo": "nixpkgs",
         "type": "github"
       }
     },

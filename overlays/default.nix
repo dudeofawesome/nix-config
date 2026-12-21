@@ -77,11 +77,9 @@
 
       decky-openrgb = inputs.decky-openrgb.packages.${final.stdenv.hostPlatform.system}.decky-openrgb;
 
-      solidcraft = import ./patches/solidcraft.nix {
-        inherit lib;
-        pkgs = final;
-        package = inputs.solidcraft.packages.${final.stdenv.hostPlatform.system}.solidcraft;
-      };
+      solidcraft =
+        pkgs-unstable.callPackage "${inputs.solidcraft}/pkgs/by-name/so/solidcraft/package.nix"
+          { };
     })
 
     # TODO: create overlays to make programs recognize configs in XDG's ~/.config
