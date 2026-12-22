@@ -36,6 +36,7 @@ let
       pkgs.gawk
       pkgs.gnused
       pkgs.gnugrep
+      pkgs.curl
     ];
     text = ''
       pool="$1"
@@ -54,8 +55,18 @@ let
         [ -e "$enclosure/$slot/$1" ] && echo "$2" > "$enclosure/$slot/$1" || true
       }
       imported=""
+      progress=/run/offsite-backup/$pool # read by front-panel.nix
+      mkdir -p /run/offsite-backup
+      notify() {
+        curl -fsS -o /dev/null -H "Title: $1" -H "Tags: $2" -d "$3" \
+          "https://ntfy.sh/$(cat ${
+            config.sops.secrets."hosts/nixos/soto-server/ntfy_topic".path
+          })" || true
+      }
       failed() {
         echo "offsite backup to $pool FAILED" >&2
+        rm -f "$progress".*
+        notify "$pool backup FAILED" warning "journalctl -u offsite-backup@$pool has the details."
         # Only export a pool this run imported; one imported by hand stays put.
         if [ -n "$imported" ]; then zpool export "$pool" 2>/dev/null || true; fi
         led fault 1
@@ -65,6 +76,8 @@ let
       echo "importing $pool"
       zpool import -N "$pool"
       imported=1
+      zpool list -Hp -o alloc "$pool" > "$progress.start"
+      echo copy > "$progress.phase"
       disk=$(zpool list -vHP "$pool" | awk 'NR == 2 { print $1 }')
       blk=$(basename "$(readlink -f "$disk")" | sed 's/[0-9]*$//')
       addr=$(basename "$(readlink -f "/sys/block/$blk/device")") # host:channel:target:lun
@@ -94,6 +107,7 @@ let
         storage "$pool/storage"
 
       echo "scrubbing $pool"
+      echo check > "$progress.phase"
       zpool scrub -w "$pool"
       status=$(zpool status "$pool")
       echo "$status"
@@ -107,6 +121,8 @@ let
       zpool export "$pool"
       echo "offsite backup to $pool complete; the disk can be removed"
       date +%s > "/var/lib/offsite-backup/$pool.last" # shown by front-panel.nix
+      rm -f "$progress".*
+      notify "$pool backup done" white_check_mark "Safe to unplug."
       systemctl start --no-block front-panel-status.service || true
       led locate 1
     '';

@@ -70,8 +70,12 @@ encryption").
 ## Maintenance
 
 - The front-panel LCD shows days since each offsite disk's last completed
-  backup (`A 3d  B 12d`), or the pool's state if `storage` is unhealthy:
+  backup and how full the pool is (`A 3d B 12d 21%`); while a disk refreshes,
+  its entry shows progress (`B cp 37G`, then `B ck 45%`):
   [front-panel.nix](front-panel.nix).
+- Phone alerts go through ntfy.sh (topic in sops, `ntfy_topic`): disk faults,
+  a degraded pool, scrub errors, and each offsite run's result:
+  [alerts.nix](alerts.nix).
 - **Replace a failed mirror member**: `zpool replace storage <old-id> /dev/disk/by-id/<new-id>`.
 - **Replace a failed root device** (NVMe or SSD): the server keeps running and
   boots from the other one. Partition the new device like the old (ESP +

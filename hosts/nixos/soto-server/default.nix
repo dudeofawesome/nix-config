@@ -4,6 +4,7 @@
     ./disko.nix
     ./offsite-backup.nix
     ./front-panel.nix
+    ./alerts.nix
     ./ssd-state-backup.nix
     ../../../modules/defaults/fs/bcachefs.nix
     ../../../modules/defaults/fs/snapper.nix
