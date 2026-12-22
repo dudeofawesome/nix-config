@@ -15,11 +15,11 @@
 stdenv.mkDerivation (finalAttrs: {
   pname = "claude-desktop";
   # renovate: datasource=custom.claude depName=claude-desktop packageName=claude-desktop
-  version = "7.37095.0";
+  version = "19.56994.1";
 
   src = fetchurl {
-    url = "https://downloads.claude.ai/releases/darwin/universal/${finalAttrs.version}/Claude-bc368c812ec26d3a5740519cc4d5cb69bbe43025.zip";
-    hash = "sha256-gAgGVWys7Oa9rLufOu8YSantjW/C7g6y7YgaCY0JTqs=";
+    url = "https://downloads.claude.ai/releases/darwin/universal/${finalAttrs.version}/Claude-2725f49e33ce3f892f8eaae5d66e86c1209260b5.zip";
+    hash = "sha256-B4xr+J8Y9xdLJvMb4U1uVnHG1v/I/1b0DwlqdK+RJtI=";
   };
 
   sourceRoot = ".";
