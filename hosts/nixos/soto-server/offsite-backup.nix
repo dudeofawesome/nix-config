@@ -35,6 +35,7 @@ let
       pkgs.coreutils
       pkgs.gawk
       pkgs.gnused
+      pkgs.gnugrep
     ];
     text = ''
       pool="$1"
@@ -94,7 +95,14 @@ let
 
       echo "scrubbing $pool"
       zpool scrub -w "$pool"
-      zpool status "$pool"
+      status=$(zpool status "$pool")
+      echo "$status"
+      # zpool status exits 0 even when it lists damage; check the result.
+      if ! grep -q 'scrub repaired .* with 0 errors' <<<"$status" ||
+        ! grep -q 'errors: No known data errors' <<<"$status"; then
+        echo "scrub of $pool found errors; not marking this copy good" >&2
+        false
+      fi
 
       zpool export "$pool"
       echo "offsite backup to $pool complete; the disk can be removed"

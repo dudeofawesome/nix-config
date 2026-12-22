@@ -9,9 +9,13 @@
 #
 # Container and k3s state is excluded: large, churny and rebuildable.
 #
-# Restore: `restic -r /storage/backups/soto-ssd --password-file <file> snapshots`
-# then `restic … restore latest --target /` (paths are stored as they appear
-# under the snapshot directory, e.g. /.ssd-backup/root/var/lib).
+# Restore somewhere other than /.ssd-backup, which every hourly run deletes:
+#   systemctl stop restic-backups-soto-ssd.timer
+#   restic -r /storage/backups/soto-ssd --password-file <file> \
+#     restore latest --target /var/tmp/ssd-restore
+# Paths come back under .ssd-backup/: root/var/lib -> /var/lib,
+# root/etc/ssh -> /etc/ssh, home -> /home. Copy what you need back with the
+# services that write it stopped, then start the timer again.
 { config, pkgs, ... }:
 let
   snapshotDir = "/.ssd-backup";
