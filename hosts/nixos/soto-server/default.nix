@@ -37,6 +37,14 @@
 
   # 1000M ESP, ~100M per generation.
   boot.loader.systemd-boot.configurationLimit = 10;
+  # systemd-boot installs to one ESP; mirror it to the SSD's (/boot2) so the
+  # firmware can boot from either device. Its UEFI entry is "Linux Boot
+  # Manager (SSD)", created once with efibootmgr.
+  boot.loader.systemd-boot.extraInstallCommands = ''
+    if ${pkgs.util-linux}/bin/mountpoint -q /boot2; then
+      ${pkgs.rsync}/bin/rsync -rt --modify-window=1 --delete /boot/ /boot2/
+    fi
+  '';
 
   # Hourly ZFS snapshots of everything in the storage pool; the offsite disks
   # replicate these.

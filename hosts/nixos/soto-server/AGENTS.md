@@ -42,5 +42,4 @@ The OS boot/login is on serial (`console=ttyS1`), reachable with `ipmi.sh soto-s
 
 - No disk-failure alerting: a degraded pool goes unnoticed.
 - Front-panel LCD status (iDRAC user string): backup age and progress.
-- Second root SSD (240 GB) for the bcachefs mirror; see `disko.nix`.
 - PR #100: failure-handler fix (0722eb7) not yet applied on the host; CI red from `main`'s duplicate `programs.steam.package`.

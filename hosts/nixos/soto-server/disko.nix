@@ -2,12 +2,16 @@
 #
 #   NVMe (Micron 7300 1.92 TB, disk "primary")
 #     ESP 1 GB            /boot
-#     bcachefs 240 GB     encrypted root. Member 1 of a 2-member mirror: a
-#                         240 GB SATA SSD (223 GiB) joins later with
-#                         `bcachefs device add`. With replicas=2 the smaller
-#                         device sets the usable size, so growing this
-#                         partition only pays off once that SSD is replaced.
+#     bcachefs 240 GB     encrypted root, member 1 of 2 (replicas=2)
 #     zfs (rest)          L2ARC read cache for the `storage` pool (disposable)
+#
+#   Inland 240 GB SATA SSD (disk "secondary", bay 3)
+#     ESP 1 GB            /boot2, a copy of /boot kept by default.nix
+#     bcachefs (rest)     encrypted root, member 2 of 2
+#   Either device boots and mounts the root alone (`degraded`); both ESPs are
+#   nofail so a dead one doesn't stop the boot. The SSD (223 GiB) sets the
+#   usable size, so growing the NVMe's root partition only pays off once the
+#   SSD is replaced by a bigger one.
 #
 #   3x 14 TB HDD behind the PERC H730 (bays 0-2, passthrough disks)
 #     ZFS 3-way mirror `storage`, natively encrypted with the same passphrase as
@@ -37,9 +41,13 @@ let
     inherit lib passwordFile;
     fs = "bcachefs";
     encrypted = true;
-    # Raise to 2 once the second SSD is a member of the filesystem.
-    replicas = 1;
+    replicas = 2;
   };
+  # Either ESP may be missing when its device has died.
+  espMountOptions = [
+    "nofail"
+    "x-systemd.device-timeout=10s"
+  ];
   zfsDisk = import ../../../modules/defaults/disko/zfs_disk.nix;
   ownerHook = import ../../../modules/defaults/disko/zfs_owner_hook.nix;
   rootMountPoint = config.disko.rootMountPoint;
@@ -88,6 +96,9 @@ in
           partitions = {
             ESP = esp // {
               priority = 1;
+              content = esp.content // {
+                mountOptions = espMountOptions;
+              };
             };
             root = root.partition.root // {
               priority = 2;
@@ -102,6 +113,33 @@ in
               content = {
                 type = "zfs";
                 pool = "storage";
+              };
+            };
+          };
+        };
+      };
+
+      secondary = {
+        type = "disk";
+        device = "/dev/disk/by-id/ata-SATA_SSD_21090624015787";
+        content = {
+          type = "gpt";
+          partitions = {
+            ESP = esp // {
+              label = "ESP2";
+              priority = 1;
+              content = esp.content // {
+                mountpoint = "/boot2";
+                mountOptions = espMountOptions;
+              };
+            };
+            root = {
+              priority = 2;
+              size = "100%";
+              content = {
+                type = "bcachefs";
+                filesystem = "root";
+                label = "ssd";
               };
             };
           };

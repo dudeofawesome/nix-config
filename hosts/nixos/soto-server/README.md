@@ -30,7 +30,9 @@ each disk came from:
 | 9MGHVVGU | offsite backup B     | Elements  |
 
 The NVMe holds the ESP, a 240 GB encrypted bcachefs root and, in the remaining
-space, an L2ARC for the pool. Layout and rationale: [disko.nix](disko.nix).
+space, an L2ARC for the pool. A 240 GB SATA SSD in bay 3 holds a second ESP
+(`/boot2`) and the root's second copy, so either one boots the server alone.
+Layout and rationale: [disko.nix](disko.nix).
 
 The pool's root dataset is mounted at `/storage`, owned by josh: make folders
 there freely, they are snapshotted and replicated with everything else. Only
@@ -68,12 +70,13 @@ encryption").
 ## Maintenance
 
 - **Replace a failed mirror member**: `zpool replace storage <old-id> /dev/disk/by-id/<new-id>`.
-- **Second SSD** (root mirror; the planned one is a 240 GB SATA SSD, 223 GiB):
-  partition it as ESP + bcachefs on the rest, then
-  `bcachefs device add / /dev/disk/by-id/<new>-part2`, set `replicas = 2` in
-  disko.nix and `bcachefs data rereplicate /`. It may be smaller than the NVMe's
-  root partition; the smaller device then sets the usable size. Keep the second
-  ESP in sync.
+- **Replace a failed root device** (NVMe or SSD): the server keeps running and
+  boots from the other one. Partition the new device like the old (ESP +
+  bcachefs), `bcachefs device add / /dev/disk/by-id/<new>-part2`, then
+  `bcachefs device remove` the dead member; bcachefs copies the data back to
+  two copies by itself (`bcachefs fs usage /` shows "Pending reconcile").
+  Update the device path in disko.nix, and for a new ESP create its UEFI entry
+  with `efibootmgr`.
 - **Samba**: josh's password comes from sops (`samba_password_josh`) and is
   applied at every activation; the Time Machine share is `/storage/backups/timemachine`.
 
