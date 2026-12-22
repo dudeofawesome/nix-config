@@ -97,6 +97,35 @@ let
       led locate 0
       led fault 0
 
+      # Size of this run's sends, so front-panel.nix can show a percentage.
+      # Per dataset, what syncoid will send: an incremental from the newest
+      # snapshot the backup already has, or (new dataset) the oldest snapshot
+      # in full plus the incrementals up to the newest. No estimate (and no
+      # percentage) when only a bookmark is in common.
+      estimate_total() {
+        local total=0 ds oldest newest common size guids
+        for ds in $(zfs list -H -o name -r -t filesystem storage); do
+          newest=$(zfs list -H -o name -t snapshot -s createtxg -d 1 "$ds" | tail -n 1)
+          [ -n "$newest" ] || continue
+          if guids=$(zfs list -H -o guid -t snapshot -d 1 "$pool/$ds" 2>/dev/null); then
+            common=$(zfs list -H -o name,guid -t snapshot -s createtxg -d 1 "$ds" |
+              awk -v g="$guids" 'BEGIN { n = split(g, a, "\n"); for (i = 1; i <= n; i++) t[a[i]] = 1 } ($2 in t) { c = $1 } END { print c }')
+            [ -n "$common" ] || return 1
+            [ "$common" = "$newest" ] && continue
+            size=$(zfs send -nvPw -I "$common" "$newest" | awk '$1 == "size" { print $2 }')
+          else
+            oldest=$(zfs list -H -o name -t snapshot -s createtxg -d 1 "$ds" | head -n 1)
+            size=$(zfs send -nvPw "$oldest" | awk '$1 == "size" { print $2 }')
+            if [ "$oldest" != "$newest" ]; then
+              size=$((size + $(zfs send -nvPw -I "$oldest" "$newest" | awk '$1 == "size" { print $2 }')))
+            fi
+          fi
+          total=$((total + size))
+        done
+        echo "$total"
+      }
+      estimate_total > "$progress.total" || rm -f "$progress.total"
+
       echo "replicating storage -> $pool/storage (raw incremental sends)"
       syncoid \
         --recursive \

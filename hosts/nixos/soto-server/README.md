@@ -69,9 +69,10 @@ encryption").
 
 ## Maintenance
 
-- The front-panel LCD shows days since each offsite disk's last completed
-  backup and how full the pool is (`A 3d B 12d 21%`); while a disk refreshes,
-  its entry shows progress (`B cp 37G`, then `B ck 45%`):
+- The front-panel LCD (14 characters) shows days since each offsite disk's
+  last completed backup and how full the pool is (`A3d B12d 21%`); while a
+  disk refreshes, its progress (`B copy 45%`, then `B check 45%`; the copy
+  percentage is an estimate and may end near 90%):
   [front-panel.nix](front-panel.nix).
 - Phone alerts go through ntfy.sh (topic in sops, `ntfy_topic`): disk faults,
   a degraded pool, scrub errors, and each offsite run's result:
