@@ -19,12 +19,12 @@ stdenv.mkDerivation (
       aarch64-darwin = {
         appcast = "https://persistent.oaistatic.com/codex-app-prod/appcast.xml";
         url = "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-${finalAttrs.version}.zip";
-        hash = "sha256-hNjhGm2s4lGOYPA4Rd83+fmYqu82KcUyJklAMwxCUUI=";
+        hash = "sha256-wp2t27/ud2E/sB/Rd0DQmoUeEHlQZKYhYIYDYnT4H2s=";
       };
       x86_64-darwin = {
         appcast = "https://persistent.oaistatic.com/codex-app-prod/appcast-x64.xml";
         url = "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-x64-${finalAttrs.version}.zip";
-        hash = "sha256-EAS3W23OkNk9Hpo8zdQmCJ4nOGNzga5ximQhPc+roos=";
+        hash = "sha256-LvjEdzQI8DStjwu8k1UCqywH5Ke+JhqQCTqzcNERd2c=";
       };
     };
 
@@ -35,7 +35,7 @@ stdenv.mkDerivation (
   {
     pname = "chatgpt-desktop";
     # renovate: datasource=custom.sparkle depName=chatgpt-desktop packageName=chatgpt-desktop
-    version = "26.1215.61830";
+    version = "26.1218.42203";
 
     src = fetchurl {
       inherit (source) url hash;
