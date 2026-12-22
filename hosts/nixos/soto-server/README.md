@@ -69,6 +69,9 @@ encryption").
 
 ## Maintenance
 
+- The front-panel LCD shows days since each offsite disk's last completed
+  backup (`A 3d  B 12d`), or the pool's state if `storage` is unhealthy:
+  [front-panel.nix](front-panel.nix).
 - **Replace a failed mirror member**: `zpool replace storage <old-id> /dev/disk/by-id/<new-id>`.
 - **Replace a failed root device** (NVMe or SSD): the server keeps running and
   boots from the other one. Partition the new device like the old (ESP +

@@ -106,6 +106,8 @@ let
 
       zpool export "$pool"
       echo "offsite backup to $pool complete; the disk can be removed"
+      date +%s > "/var/lib/offsite-backup/$pool.last" # shown by front-panel.nix
+      systemctl start --no-block front-panel-status.service || true
       led locate 1
     '';
   };
@@ -123,6 +125,7 @@ in
     serviceConfig = {
       Type = "oneshot";
       ExecStart = "${offsite-backup}/bin/offsite-backup %i";
+      StateDirectory = "offsite-backup";
       Nice = 10;
       IOSchedulingClass = "idle";
     };
