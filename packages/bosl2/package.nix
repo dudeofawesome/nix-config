@@ -8,13 +8,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "bosl2";
-  version = "2.0.793";
+  version = "2.0.794";
 
   src = fetchFromGitHub {
     owner = "BelfrySCAD";
     repo = "BOSL2";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2wzyJZf4MYx/qNn4FXibRs0cuF8rBz+7g26/JdaETvM=";
+    hash = "sha256-6p/omGM5Zj1OAVNsorK5H+ondk+J8XFh+ySvYw5wzOs=";
   };
 
   dontBuild = true;
