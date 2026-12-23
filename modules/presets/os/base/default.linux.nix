@@ -39,7 +39,7 @@
         lshw
         usbutils
         lm_sensors
-        (lib.optional (machine-class == "pc") zgrviewer)
+        (lib.optional (config.host.roles.desktop) zgrviewer)
       ];
   };
 

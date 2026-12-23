@@ -2,7 +2,7 @@
   lib,
   pkgs,
   pkgs-unstable,
-  machine-class,
+  osConfig,
   ...
 }:
 with pkgs.stdenv.targetPlatform;
@@ -18,9 +18,11 @@ with pkgs.stdenv.targetPlatform;
       k6
       terraform
       (lib.optional isDarwin wdav-open-files)
-      (lib.optionals (machine-class == "pc") [
-        # ansible
+      (lib.optionals (osConfig.host.roles.desktop) [
         claude-desktop
+      ])
+      (lib.optionals (osConfig.host.roles.dev) [
+        # ansible
         gitlab-runner
         postman
       ])
@@ -49,14 +51,14 @@ with pkgs.stdenv.targetPlatform;
       };
     };
     slack = {
-      enable = lib.mkDefault (machine-class == "pc");
+      enable = lib.mkDefault osConfig.host.roles.desktop;
       package = pkgs-unstable.slack;
     };
     zoom-us = {
-      enable = lib.mkDefault (machine-class == "pc");
+      enable = lib.mkDefault osConfig.host.roles.desktop;
       package = pkgs-unstable.zoom-us;
     };
-    tableplus.enable = lib.mkDefault (machine-class == "pc");
+    tableplus.enable = lib.mkDefault osConfig.host.roles.dev;
   };
 
   home.file.maven_settings = {
