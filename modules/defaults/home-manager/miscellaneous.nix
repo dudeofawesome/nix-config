@@ -5,7 +5,6 @@
   osConfig,
   hostname,
   os,
-  machine-class,
   owner,
   ...
 }:
@@ -45,7 +44,7 @@ in
 
     preferXdgDirectories = true;
 
-    packages = lib.optionals (isDarwin && machine-class == "pc") [
+    packages = lib.optionals (isDarwin && osConfig.host.roles.desktop) [
       pkgs.qlmarkdown
     ];
   };
@@ -108,8 +107,8 @@ in
 
     doa-system-clock.enable = true;
 
-    quicklook-json.enable = machine-class == "pc";
-    qlstephen.enable = machine-class == "pc";
+    quicklook-json.enable = osConfig.host.roles.desktop;
+    qlstephen.enable = osConfig.host.roles.desktop;
   };
 
   # services.home-manager.autoUpgrade.enable = true;

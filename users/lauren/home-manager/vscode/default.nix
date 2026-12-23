@@ -2,8 +2,7 @@
   pkgs,
   pkgs-unstable,
   lib,
-  machine-class,
-  config,
+  osConfig,
   ...
 }:
 with lib;
@@ -14,7 +13,7 @@ with lib;
   ];
 
   programs.vscode = {
-    enable = lib.mkDefault (machine-class == "pc");
+    enable = lib.mkDefault osConfig.host.roles.dev;
 
     mutableUserSettings = ./vscode-settings.jsonc;
 

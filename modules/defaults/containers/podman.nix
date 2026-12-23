@@ -21,7 +21,7 @@ in
       enable = true;
     }
     // lib.optionalAttrs (os == "darwin") {
-      desktop.enable = lib.mkDefault (machine-class == "pc" || isDarwin);
+      desktop.enable = lib.mkDefault (config.host.roles.desktop || isDarwin);
     };
   }
   // lib.optionalAttrs (os == "linux") {

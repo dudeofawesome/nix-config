@@ -14,7 +14,7 @@ let
   agents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
 in
 {
-  sops.secrets = lib.mkIf (machine-class == "pc") {
+  sops.secrets = lib.mkIf (osConfig.host.roles.dev) {
     "users/dudeofawesome/orleans_inference/api_token" = { };
   };
 
@@ -22,7 +22,7 @@ in
     agents.hermes-desktop
   ];
 
-  programs = lib.mkIf (machine-class == "pc") {
+  programs = lib.mkIf (osConfig.host.roles.dev) {
     mcp = {
       enable = osConfig.host.roles.desktop;
       servers = {

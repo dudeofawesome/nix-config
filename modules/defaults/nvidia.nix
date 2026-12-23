@@ -2,14 +2,13 @@
   pkgs,
   lib,
   config,
-  machine-class,
   ...
 }:
 {
   environment.systemPackages = lib.flatten (
     with pkgs;
     [
-      (lib.optional (machine-class == "pc") gwe)
+      (lib.optional (config.host.roles.desktop) gwe)
       nvidia-vaapi-driver
     ]
   );
@@ -25,13 +24,13 @@
     extraPackages = lib.flatten (
       with config.boot.kernelPackages;
       [
-        (lib.optional (machine-class == "pc") nvidia_x11.out)
+        (lib.optional config.host.roles.desktop nvidia_x11.out)
       ]
     );
     extraPackages32 = lib.flatten (
       with config.boot.kernelPackages;
       [
-        (lib.optional (machine-class == "pc") nvidia_x11.lib32)
+        (lib.optional config.host.roles.desktop nvidia_x11.lib32)
       ]
     );
   };

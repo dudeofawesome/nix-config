@@ -116,11 +116,11 @@
     };
 
     _1password-cli = {
-      enable = machine-class == "pc";
+      enable = osConfig.host.roles.desktop;
       package = pkgs-unstable._1password-cli;
     };
     _1password-gui = {
-      enable = machine-class == "pc";
+      enable = osConfig.host.roles.desktop;
       package = pkgs-unstable._1password-gui;
       extraConfig."keybinds.quickAccess" = "Shift+CommandOrControl+Space";
     };
