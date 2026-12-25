@@ -1,16 +1,15 @@
 {
   pkgs,
   lib,
-  machine-class,
   ...
 }:
 {
   imports = lib.flatten [
-    (lib.optional (machine-class == "pc") ../../../modules/presets/os/paciolan.nix)
+    ../../../modules/presets/os/paciolan.nix
   ];
 
   host.roles = {
-    desktop = true;
+    graphical = true;
     dev = true;
   };
 

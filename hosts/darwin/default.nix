@@ -25,7 +25,6 @@ in
         hostname = "crater-lake";
         arch = "aarch64";
         owner = "dudeofawesome";
-        machine-class = "pc";
         users = usersModule.filterMap [
           "dudeofawesome"
           "lauren"
@@ -41,7 +40,6 @@ in
         hostname = "badlands";
         arch = "aarch64";
         owner = "dudeofawesome";
-        machine-class = "pc";
         users = usersModule.filterMap { dudeofawesome = "lorleans"; } usersModule.users;
       }
       // base
@@ -54,7 +52,6 @@ in
         hostname = "joshs-paciolan-laptop";
         arch = "aarch64";
         owner = "josh";
-        machine-class = "pc";
         users = usersModule.filterMap { josh = "joshuagibbs"; } usersModule.users;
       }
       // base

@@ -20,7 +20,7 @@
   ];
 
   host.roles = {
-    desktop = true;
+    graphical = true;
     gaming = true;
   };
 

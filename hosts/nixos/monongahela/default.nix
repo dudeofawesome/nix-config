@@ -7,7 +7,7 @@
   ];
 
   host.roles = {
-    desktop = true;
+    graphical = true;
     dev = true;
   };
 

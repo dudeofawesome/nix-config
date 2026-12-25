@@ -1,5 +1,4 @@
 {
-  machine-class,
   arch,
   os,
   hostname,
@@ -39,7 +38,7 @@
         lshw
         usbutils
         lm_sensors
-        (lib.optional (config.host.roles.desktop) zgrviewer)
+        (lib.optional (config.host.roles.graphical) zgrviewer)
       ];
   };
 

@@ -21,13 +21,13 @@
         };
       in
       lib.flatten [
-        (lib.optionals (config.host.roles.desktop) [
+        (lib.optionals (config.host.roles.graphical) [
           "figma"
         ])
       ];
     masApps =
       { }
-      // (lib.mkIf (config.host.roles.desktop) {
+      // (lib.mkIf (config.host.roles.graphical) {
         # "Global Protect" = 1400555706; # TODO: https://github.com/mas-cli/mas/issues/321
         # "Microsoft Remote Desktop" = 1295203466;
       });

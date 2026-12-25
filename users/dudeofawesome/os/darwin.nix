@@ -28,7 +28,7 @@
         };
       in
       lib.flatten [
-        (lib.optionals config.host.roles.desktop [
+        (lib.optionals config.host.roles.graphical [
           # https://github.com/NixOS/nixpkgs/issues/254944
           "1password"
           "affinity-designer"

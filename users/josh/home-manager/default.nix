@@ -2,28 +2,26 @@
   pkgs,
   pkgs-unstable,
   lib,
-  machine-class,
   config,
   osConfig,
   ...
 }:
 {
   imports = lib.flatten [
-    (lib.optionals (machine-class == "pc") [
-      ../../../modules/presets/home-manager/paciolan
-      ../../../modules/defaults/home-manager/1password-gui.nix
-      ../../../modules/defaults/home-manager/finicky
-      ../../../modules/defaults/home-manager/fork.nix
-      ../../../modules/defaults/home-manager/gnome.nix
-      ../../../modules/defaults/home-manager/gitup.nix
-      ../../../modules/defaults/home-manager/google-earth-pro.nix
-      ../../../modules/defaults/home-manager/llms/codex.nix
-      ../../../modules/defaults/home-manager/moonlight.nix
-      ../../../modules/defaults/home-manager/wezterm
+    ../../../modules/presets/home-manager/paciolan
 
-      ../../dudeofawesome/home-manager/browsers.nix
-      ../../dudeofawesome/home-manager/zed-editor
-    ])
+    ../../../modules/defaults/home-manager/1password-gui.nix
+    ../../../modules/defaults/home-manager/finicky
+    ../../../modules/defaults/home-manager/fork.nix
+    ../../../modules/defaults/home-manager/gnome.nix
+    ../../../modules/defaults/home-manager/gitup.nix
+    ../../../modules/defaults/home-manager/google-earth-pro.nix
+    ../../../modules/defaults/home-manager/llms/codex.nix
+    ../../../modules/defaults/home-manager/moonlight.nix
+    ../../../modules/defaults/home-manager/wezterm
+
+    ../../dudeofawesome/home-manager/browsers.nix
+    ../../dudeofawesome/home-manager/zed-editor
 
     ../../../modules/defaults/home-manager
     ../../../modules/defaults/home-manager/docker-desktop.nix
@@ -48,6 +46,7 @@
       lib.flatten [
         gitlab-ci-ls
         (lib.optional pkgs.stdenv.targetPlatform.isDarwin pkgs.launchcontrol)
+        mitmproxy
       ];
 
     keyboard = {
@@ -116,11 +115,11 @@
     };
 
     _1password-cli = {
-      enable = osConfig.host.roles.desktop;
+      enable = osConfig.host.roles.graphical;
       package = pkgs-unstable._1password-cli;
     };
     _1password-gui = {
-      enable = osConfig.host.roles.desktop;
+      enable = osConfig.host.roles.graphical;
       package = pkgs-unstable._1password-gui;
       extraConfig."keybinds.quickAccess" = "Shift+CommandOrControl+Space";
     };

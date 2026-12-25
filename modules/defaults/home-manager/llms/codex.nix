@@ -8,7 +8,7 @@
 {
   home.packages = lib.flatten [
     (lib.optional (
-      osConfig.host.roles.desktop && lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.chatgpt-desktop
+      osConfig.host.roles.graphical && lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.chatgpt-desktop
     ) pkgs.chatgpt-desktop)
   ];
 

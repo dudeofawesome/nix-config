@@ -1,6 +1,5 @@
 {
   owner,
-  machine-class,
   config,
   lib,
   ...
@@ -14,9 +13,7 @@ in
     programs.gnome = {
       autoLoginEnable = mkOption {
         type = types.bool;
-        default =
-          (machine-class == "local-vm")
-          || (config.services.desktopManager.gnome.enable && config.services.qemuGuest.enable);
+        default = false;
         example = true;
         description = ''
           Whether or not the specified user should be automatically logged in.

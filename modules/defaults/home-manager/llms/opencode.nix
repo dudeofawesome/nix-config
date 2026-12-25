@@ -9,7 +9,7 @@ let
   agents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
 in
 {
-  home.packages = lib.optionals (osConfig.host.roles.dev) [
+  home.packages = lib.optionals (with osConfig.host.roles; dev && graphical) [
     agents.opencode2-desktop
     (pkgs.linkFarm "opencode-desktop-command" {
       "bin/opencode-desktop" = lib.getExe agents.opencode2-desktop;

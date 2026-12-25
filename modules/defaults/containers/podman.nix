@@ -2,7 +2,6 @@
   pkgs,
   lib,
   config,
-  machine-class,
   os,
   ...
 }:
@@ -21,7 +20,7 @@ in
       enable = true;
     }
     // lib.optionalAttrs (os == "darwin") {
-      desktop.enable = lib.mkDefault (config.host.roles.desktop || isDarwin);
+      desktop.enable = lib.mkDefault (config.host.roles.graphical || isDarwin);
     };
   }
   // lib.optionalAttrs (os == "linux") {

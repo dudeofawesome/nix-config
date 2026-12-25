@@ -11,7 +11,6 @@
   arch,
   os,
   owner,
-  machine-class,
   users,
 }:
 let
@@ -38,7 +37,6 @@ let
       arch
       os
       owner
-      machine-class
       users
       ;
   }
@@ -52,7 +50,7 @@ in
     ./${distro}/${hostname}
     (doa-lib.try-import ./${distro}/${hostname}/hardware-configuration.nix)
     (doa-lib.try-import ./${distro}/${hostname}/disko.nix)
-    ../modules/machine-classes/${machine-class}.nix
+    ../modules/host-roles
     ../modules/presets/os/base
     (doa-lib.try-import ../users/${owner}/os/default.nix)
     (doa-lib.try-import ../users/${owner}/os/${os}.nix)

@@ -68,112 +68,110 @@ let
   };
 in
 {
-  imports = [
-    ./user-utils.nix
-    ../../tailscale.nix
-  ];
+  config = lib.mkIf config.services.k3s.enable {
 
-  environment.systemPackages = with pkgs; [
-    crun
-    iptables
-  ];
+    environment.systemPackages = with pkgs; [
+      crun
+      iptables
+    ];
 
-  virtualisation.containerd = {
-    enable = true;
-    settings =
-      let
-        fullCNIPlugins = pkgs.buildEnv {
-          name = "full-cni";
-          paths = with pkgs; [
-            cni-plugins
-            cni-plugin-flannel
-          ];
-        };
-      in
-      {
-        plugins."io.containerd.grpc.v1.cri" = {
-          # TODO: this may or may not be upstreamed already
-          cni = {
-            bin_dir = "${fullCNIPlugins}/bin";
-            conf_dir = "/var/lib/rancher/k3s/agent/etc/cni/net.d/";
+    virtualisation.containerd = {
+      enable = true;
+      settings =
+        let
+          fullCNIPlugins = pkgs.buildEnv {
+            name = "full-cni";
+            paths = with pkgs; [
+              cni-plugins
+              cni-plugin-flannel
+            ];
+          };
+        in
+        {
+          plugins."io.containerd.grpc.v1.cri" = {
+            # TODO: this may or may not be upstreamed already
+            cni = {
+              bin_dir = "${fullCNIPlugins}/bin";
+              conf_dir = "/var/lib/rancher/k3s/agent/etc/cni/net.d/";
+            };
           };
         };
+    };
+
+    services = {
+      tailscale.enable = true;
+      k3s = {
+        # https://github.com/NixOS/nixpkgs/pull/176520
+        # package = k3s;
+        role = lib.mkDefault "server";
+        # tokenFile = config.sops.
+        configPath = pkgs.writers.writeYAML "k3s-config.yaml" k3s-config;
+
+        extraFlags = lib.flatten [
+          (lib.optional (
+            config.sops.templates ? "k3s-vpn-auth-file"
+          ) "--vpn-auth-file=${config.sops.templates.k3s-vpn-auth-file.path}")
+        ];
       };
-  };
 
-  services = {
-    k3s = {
-      # https://github.com/NixOS/nixpkgs/pull/176520
-      # package = k3s;
-      enable = true;
-      role = lib.mkDefault "server";
-      # tokenFile = config.sops.
-      configPath = pkgs.writers.writeYAML "k3s-config.yaml" k3s-config;
+      dnsmasq = {
+        enable = true;
+        settings = {
+          # Avoid dnsmasq -> Tailscale -> dnsmasq forwarding loops.
+          no-resolv = true;
 
-      extraFlags = lib.flatten [
-        (lib.optional (
-          config.sops.templates ? "k3s-vpn-auth-file"
-        ) "--vpn-auth-file=${config.sops.templates.k3s-vpn-auth-file.path}")
+          # Use explicit upstreams because Tailscale's system-default fallback
+          # points back to dnsmasq on these hosts.
+          server = [
+            "1.1.1.1"
+            "1.0.0.1"
+
+            # use the stable CoreDNS service IP to resolve cluster resources
+            "/cluster.local/10.43.0.10"
+          ];
+        };
+      };
+    };
+    systemd.services.k3s = {
+      wants = [
+        "containerd.service"
+        "network-online.target"
+      ];
+      after = [ "containerd.service" ];
+
+      path = [
+        pkgs.tailscale
       ];
     };
 
-    dnsmasq = {
-      enable = true;
-      settings = {
-        # Avoid dnsmasq -> Tailscale -> dnsmasq forwarding loops.
-        no-resolv = true;
+    # Keep the iptables firewall rules, using the nftables compatibility backend
+    # supplied by pkgs.iptables, as the k3s package does.
+    networking = {
+      nftables.enable = false;
+      firewall = {
+        package = pkgs.iptables;
 
-        # Use explicit upstreams because Tailscale's system-default fallback
-        # points back to dnsmasq on these hosts.
-        server = [
-          "1.1.1.1"
-          "1.0.0.1"
-
-          # use the stable CoreDNS service IP to resolve cluster resources
-          "/cluster.local/10.43.0.10"
+        allowedTCPPorts = lib.flatten [
+          10250 # kubelet metrics and API
+          (lib.optional server 6443) # k8s API server
+          # required if using a "High Availability Embedded etcd" configuration
+          (lib.optionals embedded-etcd-node [
+            2379 # etcd clients
+            2380 # etcd peers
+          ])
         ];
+
+        allowedUDPPorts =
+          # Flannel's WireGuard backend on multi-node IPv4 clusters.
+          lib.optionals (multi-node) [
+            51820
+          ];
       };
     };
-  };
-  systemd.services.k3s = {
-    wants = [
-      "containerd.service"
-      "network-online.target"
-    ];
-    after = [ "containerd.service" ];
 
-    path = [
-      pkgs.tailscale
+    boot.kernelParams = lib.mkIf (config.boot.loader.raspberry-pi.enable or false) [
+      "cgroup_enable=memory"
+      "cgroup_memory=1"
     ];
   };
-
-  # Keep the iptables firewall rules, using the nftables compatibility backend
-  # supplied by pkgs.iptables, as the k3s package does.
-  networking = {
-    nftables.enable = false;
-    firewall = {
-      package = pkgs.iptables;
-
-      allowedTCPPorts = lib.flatten [
-        10250 # kubelet metrics and API
-        (lib.optional server 6443) # k8s API server
-        # required if using a "High Availability Embedded etcd" configuration
-        (lib.optionals embedded-etcd-node [
-          2379 # etcd clients
-          2380 # etcd peers
-        ])
-      ];
-
-      allowedUDPPorts =
-        # Flannel's WireGuard backend on multi-node IPv4 clusters.
-        lib.optionals (multi-node) [
-          51820
-        ];
-    };
-  };
-
-  boot.kernelParams = lib.mkIf (config.boot.loader.raspberry-pi.enable or false) [
-    "cgroup_enable=memory"
-    "cgroup_memory=1"
-  ];
 }
