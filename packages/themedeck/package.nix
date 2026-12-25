@@ -24,11 +24,11 @@ in
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "themedeck";
-  version = "4.0.0";
+  version = "4.1.0";
 
   src = fetchzip {
     url = "https://github.com/BrenticusMaximus/ThemeDeck/releases/download/v${finalAttrs.version}/ThemeDeck-v${finalAttrs.version}.zip";
-    hash = "sha256-7CPDf5Yg6lbvr2r8vgR1+eBgzQMwl/UDWFwP3gTEMcE=";
+    hash = "sha256-KeHcCFKL1E6AgcsE9X2+k1G7/h9kLKcfs6iKZaXcQBk=";
   };
 
   dontConfigure = true;
