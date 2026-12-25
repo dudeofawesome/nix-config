@@ -90,6 +90,7 @@ with pkgs.stdenv.targetPlatform;
 
             (lib.optionals isLinux [
               pkgs-unstable.cider-2
+              tailscale
             ])
 
             (lib.optionals isDarwin [
@@ -97,11 +98,9 @@ with pkgs.stdenv.targetPlatform;
               keka
               launchcontrol
               pkgs-unstable.raycast
+              pkgs-unstable.tailscale-gui
               pkgs-unstable.typora
             ])
-
-            tailscale
-            pkgs-unstable.tailscale-gui
           ])
 
           (lib.optionals osConfig.host.roles.gaming [
