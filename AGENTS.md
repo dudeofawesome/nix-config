@@ -24,14 +24,14 @@ nh darwin switch .#<hostname>     # macOS
 
 ### Configuration Flow
 
-`flake.nix` defines all host configurations. Each host is assembled through [hosts/system.nix](hosts/system.nix), which is the OS-agnostic root that composes modules based on parameters: `hostname`, `arch`, `os`, `owner`, `machine-class`, and `users`.
+`flake.nix` defines all host configurations. Each host is assembled through [hosts/system.nix](hosts/system.nix), which is the OS-agnostic root that composes modules based on parameters: `hostname`, `arch`, `os`, `owner`, and `users`. Hosts should set `host.roles` in its `default.nix`.
 
 ```
 flake.nix
   → hosts/{nixos,darwin}/default.nix    # Host registry with per-host parameters
     → hosts/system.nix                  # Assembles modules for a host
       ├── hosts/{nixos,darwin}/<host>/  # Host-specific config + hardware
-      ├── modules/machine-classes/      # pc, server, local-vm (with OS suffixes)
+      ├── modules/host-roles/           # Composable role defaults
       ├── modules/presets/os/base/      # Universal base packages
       ├── modules/defaults/             # Always-applied modules
       ├── users/<owner>/os/             # Owner's OS-level config
@@ -42,8 +42,8 @@ flake.nix
 
 ### Module Categories
 
-- **`modules/machine-classes/`** - Machine type definitions (pc, server, local-vm) with OS-specific variants (e.g., `pc.darwin.nix`, `server.linux.nix`)
-- **`modules/defaults/`** - Applied to all systems unconditionally. Split into `os/` and `home-manager/` subdirectories
+- **`modules/host-roles/`** - OS defaults gated by `config.host.roles`. Select imports by OS and use `lib.mkIf` for role-dependent configuration
+- **`modules/defaults/`** - Module defaults that can be imported where wanted. Split into `os/` and `home-manager/` subdirectories
 - **`modules/configurable/`** - Optional modules users can enable. Split into `os/` and `home-manager/` subdirectories
 - **`modules/presets/`** - Pre-built module combinations (e.g., `base/`, `doa-cluster/`, `paciolan/`)
 

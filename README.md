@@ -25,17 +25,32 @@ The self-hosted runner needs Nix and must allow `node scripts/renovate-update-pa
 3. Create a new folder named `starling-vm` under `hosts/nixos/`
 4. Create a `hosts/nixos/starling-vm/default.nix`
     1. Copy the contents from an example machine, and replace `networking.hostId` with your machine's `hostId`
+    2. Choose the [host roles](#host-roles) that apply to this machine.
 5. SSH into your machine running the nixos installer, generate the hardware config, and copy `/etc/nixos/hardware-configuration.nix` to `hosts/nixos/starling-vm/default.nix`
 6. Add your new host to hosts/nixos/default.nix with the appropriate settings
     1. Valid values for `user` are any of ???
     2. Valid values for `owner` are any of the folder names under `users/`
-    3. Valid values for `machine-class` are any of the file names under `modules/machine-classes/`
 7. Follow instructions in .sops.yaml above `keys.systems`, then:
     1. Add `- *system_starling-vm` under the first set of `creation_rules`
     2. Add `- *system_starling-vm` under your user's creation rules under `# Users`
     3. Add a new path_regex under `# Systems`
     4. Run `find . \( -wholename "*/secrets/*.yaml" -o -name "secrets.yaml" \) -type f -exec sops updatekeys --yes {} \;`
 8. Run `nh os switch . --target-host root@10.211.55.9 --build-host root@10.211.55.9 starling-vm` to apply your new configuration to your machine (replace IP address with your machine's address)
+
+### Host roles
+
+Set `host.roles` in `hosts/<os>/<hostname>/default.nix` to describe what the machine is used for. Combine roles as needed:
+
+```nix
+host.roles = {
+  server = true;
+  vm = true;
+};
+```
+
+See the [available roles](modules/configurable/os/host-roles.nix).
+
+In OS modules, read a role as `config.host.roles.dev`; in Home Manager modules, use `osConfig.host.roles.dev`.
 
 ## Fix Garbage Collection on Darwin
 
