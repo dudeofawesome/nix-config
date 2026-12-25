@@ -1,1 +1,1 @@
-do not add new classes without prior agreement
+do not add new roles without prior agreement
