@@ -6,7 +6,7 @@
 }:
 {
   programs.zed-editor = {
-    enable = osConfig.host.roles.desktop;
+    enable = osConfig.host.roles.graphical;
     package = pkgs-unstable.zed-editor;
 
     # enableMcpIntegration = true;

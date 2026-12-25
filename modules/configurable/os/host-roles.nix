@@ -6,10 +6,11 @@
     {
       host.roles = {
         cad = mkEnableOption "CAD tools";
-        desktop = mkEnableOption "desktop tools";
+        graphical = mkEnableOption "graphical desktop tools";
         dev = mkEnableOption "development tools";
         gaming = mkEnableOption "gaming";
         server = mkEnableOption "server tools & runtimes";
+        vm = mkEnableOption "virtual machine guest";
       };
     };
 }

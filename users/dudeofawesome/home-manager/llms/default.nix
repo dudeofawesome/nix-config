@@ -5,7 +5,6 @@
   pkgs-unstable,
   config,
   osConfig,
-  machine-class,
   ...
 }:
 let
@@ -24,7 +23,7 @@ in
 
   programs = lib.mkIf (osConfig.host.roles.dev) {
     mcp = {
-      enable = osConfig.host.roles.desktop;
+      enable = osConfig.host.roles.graphical;
       servers = {
         kubernetes.command = lib.getExe pkgs.kubernetes-mcp-server;
         # github

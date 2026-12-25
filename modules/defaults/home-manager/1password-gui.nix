@@ -1,7 +1,7 @@
-{ ... }:
+{ lib, osConfig, ... }:
 {
   config = {
-    programs._1password-gui = {
+    programs._1password-gui = lib.mkIf (osConfig.host.roles.graphical) {
       extraConfig = {
         "security.authenticatedUnlock.appleTouchId" = true;
         "security.authenticatedUnlock.enabled" = true;

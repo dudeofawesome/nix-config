@@ -11,7 +11,7 @@
 
   host.roles = {
     cad = true;
-    desktop = true;
+    graphical = true;
     dev = true;
     gaming = true;
   };

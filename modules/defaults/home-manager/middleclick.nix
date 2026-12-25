@@ -1,6 +1,11 @@
-{ pkgs, lib, ... }:
 {
-  config = lib.mkIf pkgs.stdenv.targetPlatform.isDarwin {
+  pkgs,
+  lib,
+  osConfig,
+  ...
+}:
+{
+  config = lib.mkIf (pkgs.stdenv.targetPlatform.isDarwin && osConfig.host.roles.graphical) {
     targets.darwin = {
       defaults."art.ginzburg.MiddleClick" = {
         needClick = false;

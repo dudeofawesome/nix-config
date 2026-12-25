@@ -1,7 +1,7 @@
-{ pkgs-stable, ... }:
+{ pkgs-stable, osConfig, ... }:
 {
   programs.wezterm = {
-    enable = true;
+    enable = osConfig.host.roles.graphical;
     package = pkgs-stable.wezterm;
     extraConfig = builtins.readFile ./wezterm.lua;
   };

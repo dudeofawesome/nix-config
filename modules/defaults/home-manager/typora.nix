@@ -2,10 +2,11 @@
   pkgs,
   lib,
   config,
+  osConfig,
   ...
 }:
 {
-  config = lib.mkIf pkgs.stdenv.targetPlatform.isDarwin {
+  config = lib.mkIf (pkgs.stdenv.targetPlatform.isDarwin && osConfig.host.roles.graphical) {
     targets.darwin = {
       defaults."abnerworks.Typora" = {
         useSeparateDarkTheme = true;

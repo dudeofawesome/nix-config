@@ -14,26 +14,23 @@ with pkgs.stdenv.targetPlatform;
     lib.flatten [
       # Utilities
       pkgs-unstable.acli
-      awscli2
-      k6
-      terraform
       (lib.optional isDarwin wdav-open-files)
-      (lib.optionals (osConfig.host.roles.desktop) [
+      (lib.optionals (osConfig.host.roles.graphical) [
         claude-desktop
       ])
       (lib.optionals (osConfig.host.roles.dev) [
         # ansible
+        awscli2
         gitlab-runner
+        k6
         postman
+        terraform
       ])
     ];
 
-  homebrew.casks = [
-  ];
-
   programs = {
     glab = {
-      enable = true;
+      enable = osConfig.host.roles.dev;
       settings = {
         host = "gitlabdev.paciolan.info";
         # Updates come from Nix.
@@ -51,20 +48,20 @@ with pkgs.stdenv.targetPlatform;
       };
     };
     slack = {
-      enable = lib.mkDefault osConfig.host.roles.desktop;
+      enable = lib.mkDefault osConfig.host.roles.graphical;
       package = pkgs-unstable.slack;
     };
     zoom-us = {
-      enable = lib.mkDefault osConfig.host.roles.desktop;
+      enable = lib.mkDefault osConfig.host.roles.graphical;
       package = pkgs-unstable.zoom-us;
     };
     tableplus.enable = lib.mkDefault osConfig.host.roles.dev;
   };
 
   home.file.maven_settings = {
-    enable = true;
+    enable = osConfig.host.roles.dev;
     target = ".m2/settings.xml";
-    text = ''
+    text = /* html */ ''
       <settings>
           <mirrors>
               <mirror>

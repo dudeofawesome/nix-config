@@ -44,7 +44,7 @@ in
 
     preferXdgDirectories = true;
 
-    packages = lib.optionals (isDarwin && osConfig.host.roles.desktop) [
+    packages = lib.optionals (isDarwin && osConfig.host.roles.graphical) [
       pkgs.qlmarkdown
     ];
   };
@@ -107,8 +107,8 @@ in
 
     doa-system-clock.enable = true;
 
-    quicklook-json.enable = osConfig.host.roles.desktop;
-    qlstephen.enable = osConfig.host.roles.desktop;
+    quicklook-json.enable = osConfig.host.roles.graphical;
+    qlstephen.enable = osConfig.host.roles.graphical;
   };
 
   # services.home-manager.autoUpgrade.enable = true;

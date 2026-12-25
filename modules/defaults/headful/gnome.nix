@@ -1,7 +1,6 @@
 {
   users,
   owner,
-  machine-class,
   config,
   pkgs,
   lib,
@@ -12,7 +11,7 @@
     # ../../defaults/pipewire.nix
   ];
 
-  config = {
+  config = lib.mkIf (config.services.desktopManager.gnome.enable) {
     environment = {
       systemPackages = with pkgs; [
         dconf-editor
@@ -63,7 +62,6 @@
     services = {
       # Enable the GNOME Desktop Environment.
       displayManager.gdm.enable = lib.mkDefault true;
-      desktopManager.gnome.enable = lib.mkDefault true;
 
       # Enable touchpad support (enabled default in most desktopManager).
       # libinput.enable = true;

@@ -38,7 +38,6 @@ in
         hostname = "olympus";
         arch = "x86_64";
         owner = "dudeofawesome";
-        machine-class = "pc";
         users = usersModule.filterMap [ "dudeofawesome" ] usersModule.users;
       }
       // base
@@ -51,7 +50,6 @@ in
         hostname = "lassen";
         arch = "x86_64";
         owner = "dudeofawesome";
-        machine-class = "pc";
         users = usersModule.filterMap [ "dudeofawesome" ] usersModule.users;
       }
       // base
@@ -64,7 +62,6 @@ in
         hostname = "kings-canyon";
         arch = "x86_64";
         owner = "dudeofawesome";
-        machine-class = "server";
         users = usersModule.filterMap [ "dudeofawesome" ] usersModule.users;
       }
       // base
@@ -77,7 +74,6 @@ in
         hostname = "balsam-lake";
         arch = "x86_64";
         owner = "dudeofawesome";
-        machine-class = "server";
         users = usersModule.filterMap [ "dudeofawesome" ] usersModule.users;
       }
       // base
@@ -90,7 +86,6 @@ in
         hostname = "badlands-vm";
         arch = "aarch64";
         owner = "dudeofawesome";
-        machine-class = "local-vm";
         users = usersModule.filterMap [ "dudeofawesome" ] usersModule.users;
       }
       // base
@@ -103,7 +98,6 @@ in
         hostname = "monongahela";
         arch = "x86_64";
         owner = "dudeofawesome";
-        machine-class = "pc";
         users = usersModule.filterMap [
           "lauren"
           "dudeofawesome"
@@ -119,7 +113,6 @@ in
         hostname = "haleakala";
         arch = "x86_64";
         owner = "dudeofawesome";
-        machine-class = "server";
         users = usersModule.filterMap [ "dudeofawesome" ] usersModule.users;
       }
       // base
@@ -132,7 +125,6 @@ in
         hostname = "haleakala-sim";
         arch = "aarch64";
         owner = "dudeofawesome";
-        machine-class = "server";
         users = usersModule.filterMap [ "dudeofawesome" ] usersModule.users;
       }
       // base
@@ -145,7 +137,6 @@ in
         hostname = "capitol-reef";
         arch = "aarch64";
         owner = "dudeofawesome";
-        machine-class = "server";
         users = usersModule.filterMap [ "dudeofawesome" ] usersModule.users;
       }
       // base
@@ -158,7 +149,6 @@ in
         hostname = "soto-server";
         arch = "x86_64";
         owner = "josh";
-        machine-class = "server";
         users = usersModule.filterMap [ "josh" ] usersModule.users;
       }
       // base

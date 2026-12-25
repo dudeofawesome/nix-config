@@ -5,33 +5,30 @@
   lib,
   osConfig,
   config,
-  machine-class,
   ...
 }:
 with pkgs.stdenv.targetPlatform;
 {
   imports = lib.flatten [
-    (lib.optionals (machine-class == "pc") [
-      ../../../modules/defaults/home-manager/aerospace.nix
-      ../../../modules/defaults/home-manager/1password-gui.nix
-      ../../../modules/defaults/home-manager/finicky
-      ../../../modules/defaults/home-manager/fork.nix
-      ../../../modules/defaults/home-manager/gnome.nix
-      ../../../modules/defaults/home-manager/gitup.nix
-      ../../../modules/defaults/home-manager/google-earth-pro.nix
-      ../../../modules/defaults/home-manager/hammerspoon
-      ../../../modules/defaults/home-manager/llms/codex.nix
-      ../../../modules/defaults/home-manager/llms/opencode.nix
-      ../../../modules/defaults/home-manager/moonlight.nix
-      ../../../modules/defaults/home-manager/middleclick.nix
-      ../../../modules/defaults/home-manager/typora.nix
-      ../../../modules/defaults/home-manager/wezterm
+    ../../../modules/defaults/home-manager/aerospace.nix
+    ../../../modules/defaults/home-manager/1password-gui.nix
+    ../../../modules/defaults/home-manager/finicky
+    ../../../modules/defaults/home-manager/fork.nix
+    ../../../modules/defaults/home-manager/gnome.nix
+    ../../../modules/defaults/home-manager/gitup.nix
+    ../../../modules/defaults/home-manager/google-earth-pro.nix
+    ../../../modules/defaults/home-manager/hammerspoon
+    ../../../modules/defaults/home-manager/llms/codex.nix
+    ../../../modules/defaults/home-manager/llms/opencode.nix
+    ../../../modules/defaults/home-manager/moonlight.nix
+    ../../../modules/defaults/home-manager/middleclick.nix
+    ../../../modules/defaults/home-manager/typora.nix
+    ../../../modules/defaults/home-manager/wezterm
 
-      ./browsers.nix
-      ./llms
-      ./vscode
-      ./zed-editor
-    ])
+    ./browsers.nix
+    ./llms
+    ./vscode
+    ./zed-editor
 
     ../../../modules/defaults/home-manager
     ../../../modules/defaults/home-manager/docker-desktop.nix
@@ -71,7 +68,9 @@ with pkgs.stdenv.targetPlatform;
             pkgs-unstable.bruno
             drawio
             d2
+            mitmproxy
             opentofu
+            watch
 
             (lib.optionals isDarwin [
               cyberduck
@@ -84,7 +83,7 @@ with pkgs.stdenv.targetPlatform;
             solidcraft
           ])
 
-          (lib.optionals osConfig.host.roles.desktop [
+          (lib.optionals osConfig.host.roles.graphical [
             losslesscut-bin
             spotify
             piper
@@ -156,7 +155,7 @@ with pkgs.stdenv.targetPlatform;
     };
 
     _1password-gui = {
-      enable = osConfig.host.roles.desktop;
+      enable = osConfig.host.roles.graphical;
       package = pkgs-unstable._1password-gui;
 
       extraConfig = {
@@ -251,20 +250,20 @@ with pkgs.stdenv.targetPlatform;
 
     docker-desktop.enable = osConfig.host.roles.dev;
 
-    thaw.enable = osConfig.host.roles.desktop;
+    thaw.enable = osConfig.host.roles.graphical;
 
     signal-desktop = {
-      enable = osConfig.host.roles.desktop;
+      enable = osConfig.host.roles.graphical;
       package = pkgs-unstable.signal-desktop;
     };
-    discord.enable = with osConfig.host.roles; desktop || gaming;
+    discord.enable = with osConfig.host.roles; graphical || gaming;
 
     tableplus.enable = osConfig.host.roles.dev;
   };
 
   services = {
     darkman = lib.mkIf isLinux {
-      enable = with osConfig.host.roles; desktop || gaming;
+      enable = with osConfig.host.roles; graphical || gaming;
       settings = {
         usegeoclue = true;
         dbusserver = true;

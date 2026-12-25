@@ -7,7 +7,7 @@
 }:
 {
   config = lib.mkIf pkgs.stdenv.targetPlatform.isDarwin {
-    targets.darwin.defaults = {
+    targets.darwin.defaults = lib.mkIf osConfig.host.roles.graphical {
       NSGlobalDomain = {
         # use ctrl+cmd to drag windows from anywhere
         NSWindowShouldDragOnGesture = true;
@@ -15,7 +15,7 @@
     };
 
     programs.aerospace = {
-      enable = osConfig.host.roles.desktop;
+      enable = osConfig.host.roles.graphical;
       package = pkgs-unstable.aerospace;
       launchd.enable = true;
 

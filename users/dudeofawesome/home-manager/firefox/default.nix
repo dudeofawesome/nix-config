@@ -12,7 +12,7 @@ let
 in
 {
   programs.firefox = {
-    enable = osConfig.host.roles.desktop;
+    enable = osConfig.host.roles.graphical;
     package = lib.mkIf pkgs.stdenv.targetPlatform.isDarwin null;
 
     configPath =
