@@ -2,41 +2,42 @@
   pkgs,
   lib,
   config,
+  osConfig,
   ...
 }:
+let
+  inherit (osConfig.host.roles) dev graphical;
+  token = config.sops.secrets."users/dudeofawesome/gitlabdev.paciolan.info/token" or null;
+  op = config.programs._1password-cli;
+in
 {
   imports = [
     ../../../../defaults/home-manager/llms/claude-code.nix
   ];
 
   programs.mcp = {
-    enable = true;
+    enable = graphical;
     servers = {
       atlassian.url = "https://mcp.atlassian.com/v1/mcp";
-      paciolan-client-database = {
+      paciolan-client-database = lib.mkIf dev {
         url = "http://client-database-mcp-dev.eks.paciolan.info/mcp";
         headers.Authorization = "Basic dGVzdDp0ZXN0MTIz";
       };
-      pac-universe = {
+      pac-universe = lib.mkIf dev {
         url = "http://pac-universe-mcp-ms-dev.kube1.paciolan.info/mcp";
       };
       # gitlab = { # not yet supported by pac's gitlab deployment
       #   url = "https://gitlabdev.paciolan.info/api/v4/mcp";
       # };
-      gitlab =
+      gitlab = lib.mkIf ((token != null || op.enable) && dev) (
         let
           command = lib.getExe (
             pkgs.writeShellScriptBin "gitlab-mcp" ''
               export GITLAB_PERSONAL_ACCESS_TOKEN="$(${
-                let
-                  op = config.programs._1password-cli;
-                in
-                if (config.sops.secrets ? "users/dudeofawesome/gitlabdev.paciolan.info/token") then
-                  "cat ${config.sops.secrets."users/dudeofawesome/gitlabdev.paciolan.info/token".path}"
-                else if (op.enable) then
-                  "${lib.getExe op.package} item get 'GitLab Personal Access Token' --vault Paciolan --account orleans.1password.com --fields label='credential' --reveal"
+                if token != null then
+                  "cat ${token.path}"
                 else
-                  throw "No gitlab PAT source configured."
+                  "${lib.getExe op.package} item get 'GitLab Personal Access Token' --vault Paciolan --account orleans.1password.com --fields label='credential' --reveal"
               })"
 
               exec ${lib.getExe pkgs.mcp-gitlab}
@@ -62,12 +63,13 @@
               "search"
             ];
           };
-        };
+        }
+      );
       # slack
     };
   };
 
-  programs.claude-code = {
+  programs.claude-code = lib.mkIf dev {
     enable = true;
 
     settings = {
@@ -223,7 +225,7 @@
     };
   };
 
-  home.file = {
+  home.file = lib.mkIf dev {
     "git/paciolan/AGENTS.md".source = ./memories/git-paciolan.md;
     "git/paciolan/CLAUDE.md".text = "@AGENTS.md";
   };

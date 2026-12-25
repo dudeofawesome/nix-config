@@ -5,7 +5,10 @@
   osConfig,
   ...
 }:
-with pkgs.stdenv.targetPlatform;
+let
+  inherit (osConfig.host.roles) dev graphical;
+  inherit (pkgs.stdenv.targetPlatform) isDarwin;
+in
 {
   imports = [ ./llms ];
 
@@ -13,24 +16,25 @@ with pkgs.stdenv.targetPlatform;
     with pkgs;
     lib.flatten [
       # Utilities
-      pkgs-unstable.acli
-      (lib.optional isDarwin wdav-open-files)
-      (lib.optionals (osConfig.host.roles.graphical) [
-        claude-desktop
-      ])
-      (lib.optionals (osConfig.host.roles.dev) [
+      (lib.optional (isDarwin && graphical) wdav-open-files)
+      (lib.optional graphical claude-desktop)
+      (lib.optionals dev [
+        pkgs-unstable.acli
         # ansible
         awscli2
         gitlab-runner
         k6
-        postman
         terraform
+
+        (lib.optionals graphical [
+          postman
+        ])
       ])
     ];
 
   programs = {
-    glab = {
-      enable = osConfig.host.roles.dev;
+    glab = lib.mkIf dev {
+      enable = true;
       settings = {
         host = "gitlabdev.paciolan.info";
         # Updates come from Nix.
@@ -48,18 +52,18 @@ with pkgs.stdenv.targetPlatform;
       };
     };
     slack = {
-      enable = lib.mkDefault osConfig.host.roles.graphical;
+      enable = lib.mkDefault graphical;
       package = pkgs-unstable.slack;
     };
     zoom-us = {
-      enable = lib.mkDefault osConfig.host.roles.graphical;
+      enable = lib.mkDefault graphical;
       package = pkgs-unstable.zoom-us;
     };
-    tableplus.enable = lib.mkDefault osConfig.host.roles.dev;
+    tableplus.enable = lib.mkDefault (dev && graphical);
   };
 
   home.file.maven_settings = {
-    enable = osConfig.host.roles.dev;
+    enable = dev;
     target = ".m2/settings.xml";
     text = /* html */ ''
       <settings>
