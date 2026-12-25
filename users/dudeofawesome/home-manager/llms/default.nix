@@ -17,8 +17,8 @@ in
     "users/dudeofawesome/orleans_inference/api_token" = { };
   };
 
-  home.packages = [
-    agents.hermes-desktop
+  home.packages = lib.flatten [
+    (lib.optionals (with osConfig.host.roles; graphical && (!gaming || dev)) [ agents.hermes-desktop ])
   ];
 
   programs = lib.mkIf (osConfig.host.roles.dev) {
