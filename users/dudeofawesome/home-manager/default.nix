@@ -113,6 +113,9 @@ with pkgs.stdenv.targetPlatform;
                   (inputs.gale.packages.${pkgs.stdenv.hostPlatform.system}.gale or [ ])
             )
             er-save-manager
+            (lib.optionals isDarwin [
+              crossover
+            ])
           ])
         ]
         [

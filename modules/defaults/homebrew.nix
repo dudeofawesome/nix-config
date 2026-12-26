@@ -7,7 +7,8 @@
     onActivation = {
       autoUpdate = false; # Auto update packages
       upgrade = false;
-      cleanup = "zap"; # Uninstall not listed packages and casks
+      # TODO: switch back to uninstall or zap after homebrew -> nixpkgs migration
+      cleanup = "none"; # Uninstall not listed packages and casks
     };
   };
 }
