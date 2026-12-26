@@ -5,10 +5,6 @@
   ...
 }:
 {
-  imports = [
-    ../../../modules/defaults/headful/gaming.darwin.nix
-  ];
-
   host.roles = {
     cad = true;
     graphical = true;
