@@ -9,11 +9,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "thaw";
-  version = "2.1.0";
+  version = "3.0.2";
 
   src = fetchurl {
     url = "https://github.com/thaw-app/Thaw/releases/download/${finalAttrs.version}/Thaw_${finalAttrs.version}.zip";
-    hash = "sha256-I/6FDda24/girwCi2nbG1GE1wvqKDe746PoJ0e/T7sE=";
+    hash = "sha256-hvUMbekGZDVQNpgwXXEXjvu4gNPNBTgDp88YHU3441A=";
   };
 
   sourceRoot = ".";
