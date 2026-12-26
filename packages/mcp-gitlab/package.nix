@@ -9,16 +9,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "mcp-gitlab";
-  version = "2.3.31";
+  version = "3.5.0";
 
   src = fetchFromGitHub {
     owner = "zereight";
     repo = "gitlab-mcp";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-xWI7PNEd2aFYWI5aza28o1vsAamZwkjr7HiPqvUtF0A=";
+    hash = "sha256-VeF1FmXCfl+V9lpWIfc+a2w2PEA8FYePDjYC1MhUA7o=";
   };
 
-  npmDepsHash = "sha256-7Q7qiUKsr+bwYvmI8X7NVqaIL7lSw3J+OfDAG7Pdk2I=";
+  npmDepsHash = "sha256-ladlmSKI1DqWPJaTirCRhBagpWc8BXXIqzZEPvEIIvQ=";
 
   nativeBuildInputs = [ nodejs ];
 
