@@ -86,6 +86,7 @@ with pkgs.stdenv.targetPlatform;
           (lib.optionals osConfig.host.roles.graphical [
             losslesscut-bin
             spotify
+            parsec-bin
             piper
 
             (lib.optionals isLinux [

@@ -73,6 +73,7 @@
           prev.podman;
 
       scrutiny-collector = import ./patches/scrutiny-collector.nix { inherit lib prev; };
+      parsec-bin = import ./patches/parsec-bin.nix { inherit lib prev; };
       disko = import ./patches/disko.nix { inherit lib prev; };
 
       decky-openrgb = inputs.decky-openrgb.packages.${final.stdenv.hostPlatform.system}.decky-openrgb;

@@ -6,9 +6,6 @@
   ...
 }:
 {
-  imports = lib.flatten [
-  ];
-
   homebrew = {
     taps = [
     ];
@@ -22,7 +19,6 @@
         "firefox"
         "logitech-g-hub"
         "lulu"
-        "parsec"
         "plex"
         "plexamp"
         "private-internet-access"
