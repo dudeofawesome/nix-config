@@ -11,7 +11,10 @@
   customManagers: [
     {
       customType: 'regex',
-      managerFilePatterns: ['/^overlays\\/patches\\/[^/]+\\.nix$/', '/^modules\\/.*\\.nix$/'],
+      managerFilePatterns: [
+        '/^overlays\\/patches\\/[^/]+\\.nix$/',
+        '/^modules\\/.*\\.nix$/',
+      ],
       matchStrings: [
         '# renovate: github-pr-patch=(?<depName>(?<repo>[\\w.-]+/[\\w.-]+)/pull/(?<pr>[0-9]+))\\s+head = "(?<currentDigest>[a-f0-9]{40})";',
       ],
@@ -68,9 +71,12 @@
       versioningTemplate: 'loose',
     },
     {
-      // Sources outside the automatic GitHub patterns retain explicit annotations.
+      // Annotated overlays supply their own native updateScript.
       customType: 'regex',
-      managerFilePatterns: ['/^packages\\/[^/]+\\/package\\.nix$/'],
+      managerFilePatterns: [
+        '/^packages\\/[^/]+\\/package\\.nix$/',
+        '/^overlays\\/patches\\/[^/]+\\.nix$/',
+      ],
       matchStrings: [
         '# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+) packageName=(?<packageName>\\S+)(?: versioning=(?<versioning>\\S+))?\\r?\\n[ \\t]+(?:version|build|releaseTag) = "(?<currentValue>[^"\\s]+)";',
         '# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+) packageName=(?<packageName>\\S+) versioning=(?<versioning>\\S+) currentValue=(?<currentValue>\\S+)\\r?\\n[ \\t]+rev = "(?<currentDigest>[a-f0-9]{40})";',

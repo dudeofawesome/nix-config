@@ -19,6 +19,12 @@
         '{"releases": [{"version": "1", "digest": head.sha, "releaseTimestamp": updated_at}], "sourceUrl": base.repo.html_url, "changelogUrl": html_url}',
       ],
     },
+    'homebrew-cask': {
+      defaultRegistryUrlTemplate: 'https://formulae.brew.sh/api/cask/{{packageName}}.json',
+      transformTemplates: [
+        '{"releases": [{"version": version}], "homepage": homepage}',
+      ],
+    },
     sparkle: {
       // Read the enclosure filenames: Fork's sparkle:version can differ from its download version.
       format: 'plain',

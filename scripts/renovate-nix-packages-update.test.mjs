@@ -8,7 +8,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
@@ -22,6 +22,7 @@ function fixture(
     name = 'example',
     field = 'version',
     custom = false,
+    overlay = false,
     actual = '2.0',
     fail = false,
     packageFile,
@@ -30,9 +31,14 @@ function fixture(
   const dir = mkdtempSync(join(tmpdir(), 'renovate-update-test-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   mkdirSync(join(dir, 'bin'));
-  mkdirSync(join(dir, 'packages', name), { recursive: true });
-  const file = `packages/${name}/package.nix`;
-  const original = `${field} = "2.0";\nhash = "old";\n${custom ? '# writeShellApplication\n' : ''}`;
+  const file = overlay
+    ? `overlays/patches/${name}.nix`
+    : `packages/${name}/package.nix`;
+  mkdirSync(join(dir, dirname(file)), { recursive: true });
+  const annotation = overlay
+    ? `# renovate: datasource=custom.homebrew-cask depName=${name} packageName=example\n`
+    : '';
+  const original = `${annotation}${field} = "2.0";\nhash = "old";\n${custom ? '# writeShellApplication\n' : ''}`;
   writeFileSync(join(dir, file), original);
   writeFileSync(
     join(dir, 'data.json'),
@@ -99,6 +105,28 @@ test('validates branch updates against the requested digest', (t) => {
     actual: 'abcdef',
   });
   assert.equal(result.status, 0, result.stderr);
+});
+
+test('runs an overlay updater against the matching patch, not a flake package', (t) => {
+  const { result, text, dir } = fixture(t, {
+    overlay: true,
+    field: 'releaseTag',
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(text, /hash = "new"/);
+  const commands = readFileSync(join(dir, 'commands.jsonl'), 'utf8');
+  assert.match(commands, /import \.\/overlays\/patches\/example\.nix/);
+  assert.doesNotMatch(commands, /nix-update/);
+});
+
+test('restores a patch when its cask release advances during the update', (t) => {
+  const { result, text, original } = fixture(t, {
+    overlay: true,
+    field: 'releaseTag',
+    actual: '3.0',
+  });
+  assert.notEqual(result.status, 0);
+  assert.equal(text, original);
 });
 
 test('restores the package if the vendor feed advances past Renovate’s selection', (t) => {

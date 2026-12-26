@@ -12,7 +12,12 @@
     },
     {
       description: 'Exempt custom feeds that do not expose release timestamps',
-      matchDatasources: ['custom.claude', 'custom.decky', 'custom.sparkle'],
+      matchDatasources: [
+        'custom.claude',
+        'custom.decky',
+        'custom.homebrew-cask',
+        'custom.sparkle',
+      ],
       minimumReleaseAge: null,
     },
     {
