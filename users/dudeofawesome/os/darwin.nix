@@ -12,49 +12,33 @@
   homebrew = {
     taps = [
     ];
-    casks =
-      let
-        skipSha = name: {
-          inherit name;
-          args = {
-            require_sha = false;
-          };
-        };
-        noQuarantine = name: {
-          inherit name;
-          args = {
-            no_quarantine = true;
-          };
-        };
-      in
-      lib.flatten [
-        (lib.optionals config.host.roles.graphical [
-          # https://github.com/NixOS/nixpkgs/issues/254944
-          "1password"
-          "affinity-designer"
-          "affinity-photo"
-          "balenaetcher"
-          "firefox"
-          "logitech-g-hub"
-          "lulu"
-          (noQuarantine "middleclick")
-          "parsec"
-          "plex"
-          "plexamp"
-          "private-internet-access"
-          "workman"
-        ])
+    casks = lib.flatten [
+      (lib.optionals config.host.roles.graphical [
+        # https://github.com/NixOS/nixpkgs/issues/254944
+        "1password"
+        "affinity-designer"
+        "affinity-photo"
+        "balenaetcher"
+        "firefox"
+        "logitech-g-hub"
+        "lulu"
+        "parsec"
+        "plex"
+        "plexamp"
+        "private-internet-access"
+        "workman"
+      ])
 
-        (lib.optionals config.host.roles.dev [
-          "arduino"
-          "dash"
-          "docker-desktop"
-        ])
+      (lib.optionals config.host.roles.dev [
+        "arduino"
+        "dash"
+        "docker-desktop"
+      ])
 
-        (lib.optionals config.host.roles.gaming [
-          "steam"
-        ])
-      ];
+      (lib.optionals config.host.roles.gaming [
+        "steam"
+      ])
+    ];
     masApps = {
       # "1password for Safari" = 1569813296;
       # "AdGuard for Safari" = 1440147259;
