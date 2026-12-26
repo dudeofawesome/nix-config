@@ -13,7 +13,7 @@ in
 {
   programs.firefox = {
     enable = osConfig.host.roles.graphical;
-    package = lib.mkIf pkgs.stdenv.targetPlatform.isDarwin null;
+    package = lib.mkIf isDarwin pkgs.firefox-bin;
 
     configPath =
       if isDarwin then

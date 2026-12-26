@@ -204,7 +204,7 @@ with pkgs.stdenv.targetPlatform;
       enable = true;
 
       apps = lib.flatten [
-        "/Applications/Firefox.app"
+        config.programs.firefox
         "/System/Applications/Music.app"
         "/System/Applications/Messages.app"
         config.programs.signal-desktop

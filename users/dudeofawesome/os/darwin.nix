@@ -16,7 +16,6 @@
         "affinity-designer"
         "affinity-photo"
         "balenaetcher"
-        "firefox"
         "logitech-g-hub"
         "plex"
         "plexamp"

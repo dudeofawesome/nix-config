@@ -24,7 +24,6 @@
           };
         in
         [
-          "firefox"
           (noQuarantine "qlcolorcode")
           (noQuarantine "quicklook-video")
         ];
