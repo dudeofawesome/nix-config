@@ -69,6 +69,7 @@ with pkgs.stdenv.targetPlatform;
             pkgs-unstable.bruno
             drawio
             d2
+            geogebra6
             mitmproxy
             opentofu
             watch
@@ -85,12 +86,18 @@ with pkgs.stdenv.targetPlatform;
           ])
 
           (lib.optionals osConfig.host.roles.graphical [
+            # alcove
+            hammerspoon
+            launchcontrol
             losslesscut-bin
-            spotify
+            music-assistant-desktop
             parsec-bin
             piper
             plex-desktop
             plexamp
+            qbittorrent
+            spotify
+            pkgs-unstable.typora
 
             (lib.optionals isLinux [
               pkgs-unstable.cider-2
@@ -98,12 +105,9 @@ with pkgs.stdenv.targetPlatform;
             ])
 
             (lib.optionals isDarwin [
-              hammerspoon
               keka
-              launchcontrol
               pkgs-unstable.raycast
               pkgs-unstable.tailscale-gui
-              pkgs-unstable.typora
             ])
           ])
 
