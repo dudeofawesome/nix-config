@@ -35,6 +35,8 @@
     },
     {
       matchDepTypes: ['github-pr-patch'],
+      // Keep patches in the same file distinguishable by upstream PR.
+      commitMessageTopic: '{{{replace "^.*/|[.]nix$" "" packageFile}}} patch ({{{replace "/pull/" "#" depName}}})',
       postUpgradeTasks: {
         commands: ['node scripts/renovate-nix-packages-update.mjs'],
         dataFileTemplate: '{{{toJSON (toObject "depType" depType "depName" depName "packageFile" packageFile "newDigest" newDigest)}}}',
@@ -42,6 +44,11 @@
         fileFilters: ['overlays/patches/*.nix', 'modules/**/*.nix'],
         installTools: { nix: {} },
       },
+    },
+    {
+      matchDepTypes: ['github-pr-patch'],
+      matchFileNames: ['overlays/patches/aerospace.nix'],
+      commitMessageTopic: 'AeroSpace patch',
     },
   ],
 }

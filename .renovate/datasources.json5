@@ -22,7 +22,8 @@
     'homebrew-cask': {
       defaultRegistryUrlTemplate: 'https://formulae.brew.sh/api/cask/{{packageName}}.json',
       transformTemplates: [
-        '{"releases": [{"version": version}], "homepage": homepage}',
+        // Casks can append a build identifier after the version.
+        '{"releases": [{"version": $split(version, ",")[0]}], "homepage": homepage}',
       ],
     },
     sparkle: {
