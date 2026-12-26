@@ -13,13 +13,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "claude-pace";
-  version = "0.9.6";
+  version = "0.9.7";
 
   src = fetchFromGitHub {
     owner = "Astro-Han";
     repo = "claude-pace";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-HqVyPMHZARVL76JqEUOZVKiYrh2KQ5oFbwsGWzycVG8=";
+    hash = "sha256-ol1omaO2eMYBNpNv/fXOP1tmS44SfFgl0/J9BdhS7i4=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
