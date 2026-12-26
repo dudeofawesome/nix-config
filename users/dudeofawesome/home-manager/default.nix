@@ -10,6 +10,7 @@
 with pkgs.stdenv.targetPlatform;
 {
   imports = lib.flatten [
+    ../../../modules/defaults/home-manager
     ../../../modules/defaults/home-manager/aerospace.nix
     ../../../modules/defaults/home-manager/1password-gui.nix
     ../../../modules/defaults/home-manager/finicky
@@ -24,14 +25,12 @@ with pkgs.stdenv.targetPlatform;
     ../../../modules/defaults/home-manager/middleclick.nix
     ../../../modules/defaults/home-manager/typora.nix
     ../../../modules/defaults/home-manager/wezterm
+    ../../../modules/defaults/home-manager/docker-desktop.nix
 
     ./browsers.nix
     ./llms
     ./vscode
     ./zed-editor
-
-    ../../../modules/defaults/home-manager
-    ../../../modules/defaults/home-manager/docker-desktop.nix
 
     ./kubeconfig.nix
     ./shells.nix

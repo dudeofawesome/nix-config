@@ -10,6 +10,7 @@
   imports = lib.flatten [
     ../../../modules/presets/home-manager/paciolan
 
+    ../../../modules/defaults/home-manager
     ../../../modules/defaults/home-manager/1password-gui.nix
     ../../../modules/defaults/home-manager/finicky
     ../../../modules/defaults/home-manager/fork.nix
@@ -19,12 +20,10 @@
     ../../../modules/defaults/home-manager/llms/codex.nix
     ../../../modules/defaults/home-manager/moonlight.nix
     ../../../modules/defaults/home-manager/wezterm
+    ../../../modules/defaults/home-manager/docker-desktop.nix
 
     ../../dudeofawesome/home-manager/browsers.nix
     ../../dudeofawesome/home-manager/zed-editor
-
-    ../../../modules/defaults/home-manager
-    ../../../modules/defaults/home-manager/docker-desktop.nix
 
     ./shells.nix
     ./llms
