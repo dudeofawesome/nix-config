@@ -25,7 +25,6 @@
         in
         [
           "firefox"
-          "google-chrome"
           (noQuarantine "qlcolorcode")
           (noQuarantine "quicklook-video")
         ];

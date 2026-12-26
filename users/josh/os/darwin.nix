@@ -29,6 +29,7 @@
       "electrum"
       "gifox"
       "gitbutler"
+      "google-chrome"
       "google-drive"
       "google-earth-pro"
       "handbrake-app"

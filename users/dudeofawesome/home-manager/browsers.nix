@@ -1,4 +1,7 @@
 { ... }:
 {
-  imports = [ ./firefox ];
+  imports = [
+    ./firefox
+    ./google-chrome
+  ];
 }
