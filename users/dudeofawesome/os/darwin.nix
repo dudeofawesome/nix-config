@@ -25,6 +25,10 @@
         "docker-desktop"
       ])
 
+      (lib.optionals config.host.roles.cad [
+        "autodesk-fusion"
+      ])
+
       (lib.optionals config.host.roles.gaming [
         "steam"
       ])
