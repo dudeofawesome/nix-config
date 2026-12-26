@@ -89,6 +89,7 @@ with pkgs.stdenv.targetPlatform;
             spotify
             parsec-bin
             piper
+            plex-desktop
             plexamp
 
             (lib.optionals isLinux [

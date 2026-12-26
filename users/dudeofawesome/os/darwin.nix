@@ -17,7 +17,6 @@
         "affinity-photo"
         "balenaetcher"
         "logitech-g-hub"
-        "plex"
         "private-internet-access"
         "workman"
       ])

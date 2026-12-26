@@ -74,6 +74,7 @@
 
       scrutiny-collector = import ./patches/scrutiny-collector.nix { inherit lib prev; };
       parsec-bin = import ./patches/parsec-bin.nix { inherit lib prev; };
+      plex-desktop = import ./patches/plex-desktop.nix { inherit lib prev; };
       plexamp = import ./patches/plexamp.nix { inherit lib prev; };
       disko = import ./patches/disko.nix { inherit lib prev; };
 
