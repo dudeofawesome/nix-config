@@ -18,7 +18,6 @@
         "balenaetcher"
         "firefox"
         "logitech-g-hub"
-        "lulu"
         "plex"
         "plexamp"
         "private-internet-access"
@@ -26,8 +25,6 @@
       ])
 
       (lib.optionals config.host.roles.dev [
-        "arduino"
-        "dash"
         "docker-desktop"
       ])
 

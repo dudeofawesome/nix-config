@@ -59,9 +59,11 @@ with pkgs.stdenv.targetPlatform;
       lib.pipe
         [
           isd
+          lulu
 
           (lib.optionals osConfig.host.roles.dev [
             act
+            arduino-ide
             awscli2
             (lib.optional should_install_dive dive)
             watchman
