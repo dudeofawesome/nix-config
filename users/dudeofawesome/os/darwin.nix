@@ -18,7 +18,6 @@
         "balenaetcher"
         "logitech-g-hub"
         "plex"
-        "plexamp"
         "private-internet-access"
         "workman"
       ])

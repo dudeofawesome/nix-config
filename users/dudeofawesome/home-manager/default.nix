@@ -89,6 +89,7 @@ with pkgs.stdenv.targetPlatform;
             spotify
             parsec-bin
             piper
+            plexamp
 
             (lib.optionals isLinux [
               pkgs-unstable.cider-2
