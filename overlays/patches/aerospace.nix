@@ -4,13 +4,13 @@ let
   update =
     let
       # renovate: github-pr-patch=NixOS/nixpkgs/pull/601806
-      head = "bc3d3dc91a58f29bc6d6b7cf49339a4ba6453f7b";
-      base = "09dc63daaa2c3f5e96acefafb2203d287b7b958b";
+      head = "73129f83732727b888641a1ceee6ad9e8f5d3abf";
+      base = "63a419783d5c5c899846b90c9dcdb1e2825cf652";
     in
     prev.fetchpatch {
       url = "https://github.com/NixOS/nixpkgs/compare/${base}...${head}.diff";
       includes = [ "pkgs/by-name/ae/aerospace/package.nix" ];
-      hash = "sha256-ZMQXFCQ7lj4o1H2DnqezpUpj7UCDpZeqJyfscBdaSCY=";
+      hash = "sha256-Bd7XXsCZIZJUqJlsSaxYxZ5qNFCzzaXnsQg2nvbyN34=";
     }; # renovate: end-pr-patch
 
   # The PR changes the nixpkgs recipe, not the prebuilt app.
