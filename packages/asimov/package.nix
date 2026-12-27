@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "asimov";
-  version = "0.14.0";
+  version = "0.14.1";
 
   src = fetchFromGitHub {
     owner = "stevegrunwell";
     repo = "asimov";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-KvgCkzAnV4mpmJkJl+uaZsA8Ixs5o1I7x6J51LoqN9Y=";
+    hash = "sha256-huRc9A/+odqddwbrfOTl2eOaqfo8BJsc/cYGfSL49sE=";
   };
 
   dontBuild = true;
