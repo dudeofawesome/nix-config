@@ -5,15 +5,16 @@
   osConfig,
   ...
 }:
+let
+  agents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
+in
 {
-  home.packages = lib.flatten [
-    (lib.optional (
-      osConfig.host.roles.graphical && lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.chatgpt-desktop
-    ) pkgs.chatgpt-desktop)
-  ];
+  home.packages = lib.optional (
+    osConfig.host.roles.graphical && (lib.meta.availableOn pkgs.stdenv.hostPlatform agents.chatgpt)
+  ) agents.chatgpt;
 
   programs.codex = {
-    package = lib.mkDefault inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.codex;
+    package = lib.mkDefault agents.codex;
 
     enableMcpIntegration = lib.mkDefault true;
 

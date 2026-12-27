@@ -2,10 +2,6 @@
   $schema: 'https://docs.renovatebot.com/renovate-schema.json',
 
   customDatasources: {
-    claude: {
-      defaultRegistryUrlTemplate: 'https://downloads.claude.ai/releases/darwin/universal/RELEASES.json',
-      transformTemplates: ['{"releases": [{"version": currentRelease}]}'],
-    },
     decky: {
       defaultRegistryUrlTemplate: 'https://plugins.deckbrew.xyz/plugins?query={{packageName}}',
       transformTemplates: [

@@ -1,4 +1,5 @@
 {
+  inputs,
   lib,
   pkgs,
   pkgs-unstable,
@@ -6,6 +7,7 @@
   ...
 }:
 let
+  agents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
   inherit (osConfig.host.roles) dev graphical;
   inherit (pkgs.stdenv.targetPlatform) isDarwin;
 in
@@ -13,24 +15,30 @@ in
   imports = [ ./llms ];
 
   home.packages =
-    with pkgs;
-    lib.flatten [
-      # Utilities
-      (lib.optional (isDarwin && graphical) wdav-open-files)
-      (lib.optional graphical claude-desktop)
-      (lib.optionals dev [
-        pkgs-unstable.acli
-        # ansible
-        awscli2
-        gitlab-runner
-        k6
-        terraform
-
+    lib.pipe
+      (with pkgs; [
+        # Utilities
+        (lib.optional isDarwin wdav-open-files)
         (lib.optionals graphical [
-          postman
+          agents.claude-desktop
+        ])
+        (lib.optionals dev [
+          pkgs-unstable.acli
+          # ansible
+          awscli2
+          gitlab-runner
+          k6
+          terraform
+
+          (lib.optionals graphical [
+            postman
+          ])
         ])
       ])
-    ];
+      [
+        lib.flatten
+        (lib.filter (lib.meta.availableOn pkgs.stdenv.hostPlatform))
+      ];
 
   programs = {
     glab = lib.mkIf dev {

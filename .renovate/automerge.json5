@@ -18,8 +18,6 @@
         'avahi2dns',
         'bosl',
         'bosl2',
-        'chatgpt-desktop',
-        'claude-desktop',
         'claude-pace',
         'decky-cli',
         'decky-launch-options',
