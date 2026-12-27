@@ -1,6 +1,7 @@
 {
   config,
   pkgs,
+  pkgs-unstable,
   lib,
   ...
 }:
@@ -12,13 +13,7 @@ in
     programs.thaw = {
       enable = lib.mkEnableOption "Thaw menu bar manager";
 
-      package =
-        (lib.mkPackageOption pkgs "Thaw menu bar manager" {
-          default = [ "thaw" ];
-        })
-        // {
-          type = with lib.types; nullOr package;
-        };
+      package = lib.mkPackageOption pkgs-unstable "thaw" { };
 
       autoRehide = lib.mkOption {
         type = lib.types.bool;
