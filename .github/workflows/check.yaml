@@ -5,6 +5,7 @@ on:
     branches: [main]
     tags-ignore: ['*']
   pull_request:
+  workflow_dispatch:
 
 permissions:
   id-token: write
@@ -18,15 +19,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-
-      - name: Install Nix
-        uses: DeterminateSystems/nix-installer-action@c8249a3f7a40404c74628cf4686960563414c544 # main
-
-      - name: Enable Nix cache
-        uses: DeterminateSystems/magic-nix-cache-action@7a757cab7ee1211f45fdf169aa82f04b7296e697 # main
         with:
-          use-flakehub: disabled
-          use-gha-cache: enabled
+          persist-credentials: false
+
+      - name: Set up Nix
+        uses: ./.github/actions/setup-nix
 
       - name: Lint Flake
         shell: bash
@@ -37,6 +34,32 @@ jobs:
             --keep-going \
             ;
 
+  evaluate-hosts:
+    name: Evaluate hosts and installer
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Nix
+        uses: ./.github/actions/setup-nix
+
+      - name: Evaluate host and installer derivations
+        shell: bash
+        run: |
+          for output in nixosConfigurations darwinConfigurations; do
+            nix eval --no-update-lock-file --json ".#$output" \
+              --apply 'builtins.mapAttrs (name: host:
+                let build = host.config.system.build;
+                in if name == "custom-installer" then build.isoImage.drvPath
+                   else build.toplevel.drvPath)' | jq .
+          done
+
   test-renovate-nix-updater:
     name: Test custom package updater
     runs-on: ubuntu-latest
@@ -44,6 +67,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - name: Test custom package updater
         run: |
