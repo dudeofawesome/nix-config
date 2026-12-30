@@ -15,12 +15,12 @@ let
   unlockOncePatch =
     let
       # renovate: github-pr-patch=nix-community/disko/pull/1265
-      head = "e2bc980116461435788623b7493ccab4fe49e803";
-      base = "5ba0c9555c28685e57fa54c7a25e42c7efdbfc8d";
+      head = "8a02990c599215ad66f9cf59313c9b5f8cb20acd";
+      base = "2e99380b326b8007a24c3ab27551a9de8c652e1c";
     in
     prev.fetchpatch {
       url = "https://github.com/nix-community/disko/compare/${base}...${head}.diff";
-      hash = "sha256-9ODWh9KXvc1aDh0XnQGXiaGQD8iVdnfIA/FPNOpVK5M=";
+      hash = "sha256-mGmPbuH51i4Z9NIyDd8fF1Fq0a+L8FisSY1pRfT328Q=";
     }; # renovate: end-pr-patch
 in
 assert lib.assertMsg (
