@@ -35,8 +35,17 @@ jobs:
             ;
 
   evaluate-hosts:
-    name: Evaluate hosts and installer
-    runs-on: ubuntu-latest
+    name: Evaluate ${{ matrix.output }}
+    runs-on: ${{ matrix.runner }}
+    # Importing the patched AeroSpace recipe requires a Darwin builder during evaluation.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - output: nixosConfigurations
+            runner: ubuntu-latest
+          - output: darwinConfigurations
+            runner: macos-latest
     permissions:
       contents: read
 
@@ -52,13 +61,11 @@ jobs:
       - name: Evaluate host and installer derivations
         shell: bash
         run: |
-          for output in nixosConfigurations darwinConfigurations; do
-            nix eval --no-update-lock-file --json ".#$output" \
-              --apply 'builtins.mapAttrs (name: host:
-                let build = host.config.system.build;
-                in if name == "custom-installer" then build.isoImage.drvPath
-                   else build.toplevel.drvPath)' | jq .
-          done
+          nix eval --no-update-lock-file --json ".#${{ matrix.output }}" \
+            --apply 'builtins.mapAttrs (name: host:
+              let build = host.config.system.build;
+              in if name == "custom-installer" then build.isoImage.drvPath
+                 else build.toplevel.drvPath)' | jq .
 
   test-renovate-nix-updater:
     name: Test custom package updater
